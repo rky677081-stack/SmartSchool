@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parent Portal — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/dashboard.css" /><link rel="stylesheet" href="assets/css/students.css" /><link rel="stylesheet" href="assets/css/academic.css" /><link rel="stylesheet" href="assets/css/part10.css" /><link rel="stylesheet" href="assets/css/portals.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar"><div class="sidebar-header"><a href="parent-portal.html" class="brand"><img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" /><span class="brand-text"><span class="brand-name">SmartSchool</span><span class="brand-sub">Parent Portal</span></span></a><button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times;</button></div><nav class="sidebar-nav" id="portalSidebarNav"></nav><div class="sidebar-footer"><button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn"><span class="sidebar-link-text">Logout</span></button></div></aside>
+    <div class="main-wrapper">
+      <header class="topbar"><div class="topbar-left"><button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="date-chip"><span data-current-date></span></div></div><div class="topbar-right"><div class="profile-btn" style="cursor:default;"><span class="avatar" id="userAvatar">--</span><span class="profile-meta"><span class="profile-name" id="userDisplayName"></span><span class="profile-role" id="userRoleLabel"></span></span></div></div></header>
+      <main class="content">
+        <div id="pageAlert"></div>
+        <section class="portal-hero"><div class="portal-hero-left"><div class="portal-avatar-lg" id="parAvatar">--</div><div><h1 id="parName">Parent Dashboard</h1><p id="parMeta">Monitor your linked children's attendance, results, assignments, and fees.</p></div></div><a href="parent-children.html" class="btn btn-secondary btn-sm">My Children</a></section>
+
+        <h2 style="font-size:1.05rem;margin:0 0 0.75rem;">Child-Wise Overview</h2>
+        <section class="child-cards-grid" id="childrenSummariesGrid"><div class="panel-card"><div class="empty-state">Loading linked children...</div></div></section>
+
+        <section class="panel-card">
+          <div class="panel-header"><h2 class="panel-title">Recent Announcements & Alerts</h2><a href="parent-notifications.html" class="btn btn-secondary btn-sm">View All</a></div>
+          <div class="panel-body" id="parNotifBox"><div class="empty-state">Loading notifications...</div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/portal-common.js"></script><script src="assets/js/parent-portal.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

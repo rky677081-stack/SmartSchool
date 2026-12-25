@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance Reports — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/students.css" />
+  <link rel="stylesheet" href="assets/css/academic.css" />
+  <link rel="stylesheet" href="assets/css/attendance.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><a href="dashboard.html" class="brand"><img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" /><span class="brand-text"><span class="brand-name">SmartSchool</span><span class="brand-sub">Attendance</span></span></a><button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times;</button></div>
+      <nav class="sidebar-nav" id="attendanceSidebarNav"></nav>
+      <div class="sidebar-footer"><button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn"><span class="sidebar-link-text">Logout</span></button></div>
+    </aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="date-chip"><span data-current-date></span></div></div>
+        <div class="topbar-right"><div class="profile-btn" style="cursor:default;"><span class="avatar" id="userAvatar">--</span><span class="profile-meta"><span class="profile-name" id="userDisplayName"></span><span class="profile-role" id="userRoleLabel"></span></span></div></div>
+      </header>
+      <main class="content">
+        <div class="page-header">
+          <div><div class="page-title-row"><h1>Attendance Reports &amp; Analytics</h1></div><p class="page-subtitle">Daily, weekly, and monthly attendance breakdowns with Chart.js visualizations.</p></div>
+          <div class="page-actions inline-toolbar">
+            <select id="reportPeriod" class="filter-select" style="min-width:130px;"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option></select>
+            <input type="date" id="reportDate" class="filter-input" style="width:160px;" />
+            <button type="button" class="btn btn-primary btn-sm" id="loadReportBtn">Generate</button>
+          </div>
+        </div>
+        <nav class="academic-subnav" id="attendanceSubnav"></nav>
+        <div class="policy-note"><strong>Attendance Percentage Policy:</strong> Approved leave is excluded from eligible working days. <code>Percentage = (Present + Late) / (Present + Late + Absent) × 100</code>.</div>
+        <div id="pageAlert"></div>
+
+        <section class="report-stats-grid">
+          <article class="stat-card"><span class="stat-label">Total Enrolled</span><p class="stat-value" id="rptEnrolled">—</p></article>
+          <article class="stat-card"><span class="stat-label">Present</span><p class="stat-value text-success" id="rptPresent">—</p></article>
+          <article class="stat-card"><span class="stat-label">Absent</span><p class="stat-value text-danger" id="rptAbsent">—</p></article>
+          <article class="stat-card"><span class="stat-label">Late / Leave</span><p class="stat-value" id="rptLateLeave">—</p></article>
+          <article class="stat-card"><span class="stat-label">Attendance %</span><p class="stat-value" id="rptPercentage">—</p></article>
+        </section>
+
+        <section class="charts-grid">
+          <div class="panel-card chart-col-7">
+            <div class="panel-header"><h2 class="panel-title">Attendance Trend</h2></div>
+            <div class="panel-body"><div class="chart-wrapper"><canvas id="attTrendChart"></canvas></div></div>
+          </div>
+          <div class="panel-card chart-col-5">
+            <div class="panel-header"><h2 class="panel-title">Status Breakdown</h2></div>
+            <div class="panel-body"><div class="chart-wrapper"><canvas id="attStatusChart"></canvas></div></div>
+          </div>
+        </section>
+
+        <section class="profile-grid">
+          <div class="panel-card">
+            <div class="panel-header"><h2 class="panel-title">Class-wise &amp; Section-wise Summary</h2></div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Class / Section</th><th>Present</th><th>Absent</th><th>Late</th><th>Leave</th><th>%</th></tr></thead>
+                <tbody id="classSectionBody"><tr><td colspan="6" class="empty-state">No data yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-header"><h2 class="panel-title">Teacher Attendance Summary</h2></div>
+            <div class="panel-body" id="teacherSummaryPanel">Loading...</div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-header"><h2 class="panel-title">Absence Report (Recent 50)</h2></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Student</th><th>Admission #</th><th>Class / Section</th><th>Remarks</th></tr></thead>
+              <tbody id="absenceReportBody"><tr><td colspan="5" class="empty-state">No absences recorded in this period.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/attendance-common.js"></script>
+  <script src="assets/js/attendance-reports.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

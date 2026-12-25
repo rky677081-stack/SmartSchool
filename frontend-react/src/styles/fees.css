@@ -1,0 +1,108 @@
+/* SCOPED */
+.fees-scope {
+/* ==========================================================================
+   SmartSchool Fees Management Styles (fees.css)
+   Part 9: Extends style.css, dashboard.css, students.css, academic.css
+   ========================================================================== */
+
+.fees-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.school-scope-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-warning-soft);
+  border: 1px solid var(--color-warning-border);
+  font-size: 0.84rem;
+}
+
+.fee-item-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.7fr 0.9fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.receipt-sheet {
+  max-width: 760px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.receipt-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  padding: 1.6rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.receipt-body {
+  padding: 1.75rem 2rem;
+}
+
+.receipt-totals {
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.receipt-totals span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.receipt-totals strong {
+  font-size: 1.2rem;
+  color: var(--color-navy-900);
+}
+
+.money-positive {
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.money-due {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .fees-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .fees-stats-grid,
+  .receipt-totals,
+  .fee-item-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+}

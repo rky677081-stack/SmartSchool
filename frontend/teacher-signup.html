@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Sign Up — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/signup.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+</head>
+<body>
+  <main class="signup-shell">
+    <div class="signup-layout">
+      <aside class="signup-art-panel" aria-hidden="true">
+        <img src="assets/images/signup-school.svg" alt="" class="signup-art-img" />
+      </aside>
+      <div class="signup-container">
+      <div class="signup-header"><a href="index.html" class="brand"><img src="assets/images/logo.svg" alt="" width="38" height="38" /><span class="brand-text"><span class="brand-name">SmartSchool</span></span></a><h1>Teacher Registration</h1><p>Verify your employee ID with a school-issued registration code.</p></div>
+      <div id="signupAlert" aria-live="polite"></div>
+      <form id="teacherSignupForm">
+        <div class="signup-grid">
+          <div class="form-group"><label class="form-label" for="tcFullName">Full Name *</label><input type="text" id="tcFullName" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="tcEmail">Email Address *</label><input type="email" id="tcEmail" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="tcMobile">Mobile Number *</label><input type="tel" id="tcMobile" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="tcEmployeeId">Employee ID *</label><input type="text" id="tcEmployeeId" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="tcQualification">Qualification</label><input type="text" id="tcQualification" class="form-control" /></div>
+          <div class="form-group"><label class="form-label" for="tcDepartment">Department</label><input type="text" id="tcDepartment" class="form-control" /></div>
+          <div class="form-group span-2"><label class="form-label" for="tcCode">School Registration Code *</label><input type="text" id="tcCode" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="tcPassword">Password *</label><div class="pw-wrap"><input type="password" id="tcPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="tcPassword">Show</button></div><div class="strength-meter"><div class="strength-bar" id="tcStrengthBar"></div></div><div class="strength-label" id="tcStrengthLabel"></div></div>
+          <div class="form-group"><label class="form-label" for="tcConfirmPassword">Confirm Password *</label><div class="pw-wrap"><input type="password" id="tcConfirmPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="tcConfirmPassword">Show</button></div></div>
+        </div>
+        <div class="form-group mt-2"><label class="checkbox-label"><input type="checkbox" id="tcTerms" required /> <span>I agree to the Terms &amp; Conditions.</span></label></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">Submit Teacher Registration</button>
+      </form>
+      <div class="signup-footer-link"><a href="signup.html">All Signup Options</a> &nbsp;•&nbsp; Already have an account? <a href="login.html">Login</a></div>
+      </div>
+    </div>
+  </main>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/signup.js"></script>
+</body>
+</html>

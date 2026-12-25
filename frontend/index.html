@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSchool — Modern School Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="landing-nav">
+    <div class="landing-container landing-nav-inner">
+      <a href="index.html" class="brand" aria-label="SmartSchool Home">
+        <img src="assets/images/logo.svg" alt="" class="brand-logo" width="38" height="38" />
+        <span class="brand-text">
+          <span class="brand-name">SmartSchool</span>
+          <span class="brand-sub">Management Suite</span>
+        </span>
+      </a>
+
+      <nav class="landing-nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="landing-nav-actions">
+        <a href="signup.html" class="btn btn-secondary btn-sm">Sign Up</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="landing-hero">
+      <div class="landing-container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="badge badge-primary">SmartSchool Platform</span>
+          </div>
+
+          <h1 class="hero-title">
+            Manage Your School with <span>Clarity &amp; Speed</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            A clean, modern, responsive SaaS interface for managing students, teachers, attendance,
+            examinations, and fees—designed to connect seamlessly to your Node.js, Express, and
+            MongoDB Atlas backend.
+          </p>
+
+          <div class="hero-actions">
+            <a href="dashboard.html" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+              Preview Admin Dashboard
+            </a>
+            <a href="login.html" class="btn btn-secondary btn-lg">Go to Login Page</a>
+          </div>
+
+          <div class="hero-meta">
+            <span data-current-date>Loading date...</span>
+          </div>
+        </div>
+
+        <!-- Sample Preview Card -->
+        <aside class="hero-preview-card" aria-label="Sample dashboard preview">
+          <div class="preview-window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="badge badge-warning">Sample Preview Data</span>
+          </div>
+
+          <div class="preview-stats-grid">
+            <div class="preview-stat">
+              <div class="preview-stat-label">Total Students</div>
+              <div class="preview-stat-value">1,248</div>
+              <div class="preview-stat-trend">+6.4% this term</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-label">Attendance Today</div>
+              <div class="preview-stat-value">94.6%</div>
+              <div class="preview-stat-trend">1,181 present</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-label">Total Teachers</div>
+              <div class="preview-stat-value">76</div>
+              <div class="preview-stat-trend">Across 12 grades</div>
+            </div>
+            <div class="preview-stat">
+              <div class="preview-stat-label">Fees Collected</div>
+              <div class="preview-stat-value">&#8377;1,84,500</div>
+              <div class="preview-stat-trend">82.3% collected</div>
+            </div>
+          </div>
+
+          <div class="preview-bars">
+            <div class="preview-bars-header">
+              <span>Enrollment Trend (Sample)</span>
+              <span>2026</span>
+            </div>
+            <div class="mini-bar-chart" aria-hidden="true">
+              <span style="height: 46%"></span>
+              <span style="height: 58%"></span>
+              <span style="height: 64%"></span>
+              <span style="height: 75%"></span>
+              <span style="height: 86%"></span>
+              <span style="height: 100%"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Modules Grid -->
+    <section class="landing-section landing-section-white" id="features">
+      <div class="landing-container">
+        <div class="section-header">
+          <h2>Built for Every School Workflow</h2>
+          <p>
+            The dashboard UI is structured for all core academic and administrative modules. Backend
+            APIs will be added cleanly phase by phase.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Students &amp; Teachers</h3>
+            <p>Centralized profiles, admissions records, guardian contacts, and faculty assignments.</p>
+            <!-- <span class="badge badge-neutral">API Planned • Part 4</span> -->
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h3>Attendance Tracking</h3>
+            <p>Visual daily attendance overviews with present, absent, and late trends by class.</p>
+            <!-- <span class="badge badge-neutral">API Planned • Part 5</span> -->
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+              </svg>
+            </div>
+            <h3>Examinations &amp; Reports</h3>
+            <p>Exam scheduling, grading workflows, academic performance charts, and printable summaries.</p>
+            <!-- <span class="badge badge-neutral">API Planned • Part 6</span> -->
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </div>
+            <h3>Fee Management</h3>
+            <p>Clear breakdown of collected, pending, and overdue school fees in real-time charts.</p>
+            <!-- <span class="badge badge-neutral">API Planned • Part 6</span> -->
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <h3>Timetable &amp; Assignments</h3>
+            <p>Structured class schedules and homework tracking for students and faculty.</p>
+            <!-- <span class="badge badge-neutral">API Planned • Part 7</span> -->
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3>Secure Authentication</h3>
+            <p>Ready for JWT / role-based auth powered by Express.js and MongoDB Atlas.</p>
+            <!-- <span class="badge badge-primary">Next Step • Part 3</span> -->
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="landing-container landing-footer-inner">
+      <div class="brand">
+        <img src="assets/images/logo.svg" alt="" class="brand-logo" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">SmartSchool</span>
+          <span class="brand-sub">Management Suite</span>
+        </span>
+      </div>
+
+      <div class="footer-links">
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

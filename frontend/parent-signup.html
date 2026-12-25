@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parent Sign Up — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/signup.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+</head>
+<body>
+  <main class="signup-shell">
+    <div class="signup-layout">
+      <aside class="signup-art-panel" aria-hidden="true">
+        <img src="assets/images/signup-school.svg" alt="" class="signup-art-img" />
+      </aside>
+      <div class="signup-container">
+      <div class="signup-header"><a href="index.html" class="brand"><img src="assets/images/logo.svg" alt="" width="38" height="38" /><span class="brand-text"><span class="brand-name">SmartSchool</span></span></a><h1>Parent Registration</h1><p>Register using your child's admission number and parent registration code.</p></div>
+      <div id="signupAlert" aria-live="polite"></div>
+      <form id="parentSignupForm">
+        <div class="signup-grid">
+          <div class="form-group"><label class="form-label" for="prFullName">Parent Full Name *</label><input type="text" id="prFullName" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prEmail">Email Address *</label><input type="email" id="prEmail" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prMobile">Mobile Number *</label><input type="tel" id="prMobile" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prRelationship">Relationship *</label><select id="prRelationship" class="form-control" required><option value="Father">Father</option><option value="Mother">Mother</option><option value="Guardian">Guardian</option><option value="Other">Other</option></select></div>
+          <div class="form-group"><label class="form-label" for="prAdmission">Child's Admission Number *</label><input type="text" id="prAdmission" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prCode">Parent Registration Code *</label><input type="text" id="prCode" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prPassword">Password *</label><div class="pw-wrap"><input type="password" id="prPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="prPassword">Show</button></div><div class="strength-meter"><div class="strength-bar" id="prStrengthBar"></div></div><div class="strength-label" id="prStrengthLabel"></div></div>
+          <div class="form-group"><label class="form-label" for="prConfirmPassword">Confirm Password *</label><div class="pw-wrap"><input type="password" id="prConfirmPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="prConfirmPassword">Show</button></div></div>
+        </div>
+        <div class="form-group mt-2"><label class="checkbox-label"><input type="checkbox" id="prTerms" required /> <span>I agree to the Terms &amp; Conditions.</span></label></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">Submit Parent Registration</button>
+      </form>
+      <div class="signup-footer-link"><a href="signup.html">All Signup Options</a> &nbsp;•&nbsp; Already have an account? <a href="login.html">Login</a></div>
+      </div>
+    </div>
+  </main>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/signup.js"></script>
+</body>
+</html>

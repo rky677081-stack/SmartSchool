@@ -1,0 +1,108 @@
+/* SCOPED */
+.teachers-scope {
+/* ==========================================================================
+   SmartSchool Teacher & Staff Management Styles (teachers.css)
+   Part 5: Extends style.css, dashboard.css, and students.css
+   ========================================================================== */
+
+.staff-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.assignment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.assignment-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+  font-size: 0.86rem;
+}
+
+.assignment-item strong {
+  color: var(--color-navy-900);
+}
+
+.assignment-editor-row {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.subject-editor-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 0.7fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.salary-lock-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  border: 1px dashed var(--color-border-strong);
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+}
+
+.salary-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.checkbox-inline input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary);
+}
+
+.account-option-banner {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .staff-breakdown-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .assignment-editor-row,
+  .subject-editor-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+}

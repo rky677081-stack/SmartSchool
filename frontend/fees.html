@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fees Dashboard — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/dashboard.css" /><link rel="stylesheet" href="assets/css/students.css" /><link rel="stylesheet" href="assets/css/academic.css" /><link rel="stylesheet" href="assets/css/fees.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar"><div class="sidebar-header"><a href="dashboard.html" class="brand"><img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" /><span class="brand-text"><span class="brand-name">SmartSchool</span><span class="brand-sub">Fees</span></span></a><button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times;</button></div><nav class="sidebar-nav" id="feesSidebarNav"></nav><div class="sidebar-footer"><button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn"><span class="sidebar-link-text">Logout</span></button></div></aside>
+    <div class="main-wrapper">
+      <header class="topbar"><div class="topbar-left"><button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="date-chip"><span data-current-date></span></div></div><div class="topbar-right"><div class="profile-btn" style="cursor:default;"><span class="avatar" id="userAvatar">--</span><span class="profile-meta"><span class="profile-name" id="userDisplayName"></span><span class="profile-role" id="userRoleLabel"></span></span></div></div></header>
+      <main class="content">
+        <div class="page-header"><div><div class="page-title-row"><h1>Fees Dashboard</h1></div><p class="page-subtitle">Collection, invoices, overdue balances, and payment trends.</p></div><div class="page-actions"><button type="button" class="btn btn-primary btn-sm" id="refreshFeeDashBtn">Refresh</button></div></div>
+        <nav class="academic-subnav" id="feesSubnav"></nav>
+        <div id="schoolScopeMount"></div>
+        <div id="pageAlert"></div>
+
+        <section class="fees-stats-grid">
+          <article class="stat-card"><span class="stat-label">Total Assigned</span><p class="stat-value" id="fdAssigned">0</p></article>
+          <article class="stat-card"><span class="stat-label">Invoices Generated</span><p class="stat-value" id="fdInvoices">0</p></article>
+          <article class="stat-card"><span class="stat-label">Total Collected</span><p class="stat-value text-success" id="fdCollected">&#8377;0.00</p></article>
+          <article class="stat-card"><span class="stat-label">Outstanding</span><p class="stat-value text-danger" id="fdOutstanding">&#8377;0.00</p></article>
+          <article class="stat-card"><span class="stat-label">Overdue Amount</span><p class="stat-value text-danger" id="fdOverdue">&#8377;0.00</p></article>
+          <article class="stat-card"><span class="stat-label">Partially Paid Invoices</span><p class="stat-value" id="fdPartial">0</p></article>
+          <article class="stat-card"><span class="stat-label">Fully Paid Invoices</span><p class="stat-value" id="fdPaid">0</p></article>
+          <article class="stat-card"><span class="stat-label">Concessions / Late Fees</span><p class="stat-value" id="fdConcLate" style="font-size:1.15rem;">&#8377;0 / &#8377;0</p></article>
+        </section>
+
+        <section class="panel-card mb-3">
+          <div class="panel-header"><h2 class="panel-title">Monthly Fee Collection</h2></div>
+          <div class="panel-body"><div class="chart-wrapper"><canvas id="feeCollectionChart"></canvas></div></div>
+        </section>
+
+        <section class="profile-grid">
+          <article class="panel-card">
+            <div class="panel-header"><h2 class="panel-title">Recent Payments</h2><a href="fee-payments.html" class="btn btn-secondary btn-sm">View All</a></div>
+            <div class="table-scroll"><table class="data-table"><thead><tr><th>Receipt #</th><th>Student</th><th>Method</th><th>Amount</th></tr></thead><tbody id="recentPaymentsBody"><tr><td colspan="4" class="empty-state">No payments recorded yet.</td></tr></tbody></table></div>
+          </article>
+          <article class="panel-card">
+            <div class="panel-header"><h2 class="panel-title">Upcoming Due Dates</h2><a href="fee-invoices.html" class="btn btn-secondary btn-sm">View All</a></div>
+            <div class="table-scroll"><table class="data-table"><thead><tr><th>Invoice #</th><th>Student</th><th>Due Date</th><th>Balance</th></tr></thead><tbody id="upcomingDueBody"><tr><td colspan="4" class="empty-state">No pending invoices.</td></tr></tbody></table></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/fees-common.js"></script><script src="assets/js/fees.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

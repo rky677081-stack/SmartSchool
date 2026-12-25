@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Profile — SmartSchool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/students.css" />
+  <link rel="stylesheet" href="assets/css/teachers.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand">
+          <img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" />
+          <span class="brand-text"><span class="brand-name">SmartSchool</span><span class="brand-sub">Portal</span></span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <div class="nav-section-label">Overview</div>
+        <ul class="sidebar-menu">
+          <li><a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg><span class="sidebar-link-text">Dashboard</span></a></li>
+        </ul>
+        <div class="nav-section-label">People</div>
+        <ul class="sidebar-menu">
+          <li><a href="students.html" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg><span class="sidebar-link-text">Students</span></a></li>
+          <li><a href="teachers.html" class="sidebar-link is-active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg><span class="sidebar-link-text">Teachers &amp; Staff</span></a></li>
+          <li id="navAddTeacherItem"><a href="add-teacher.html" class="sidebar-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg><span class="sidebar-link-text">Add Teacher / Staff</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg><span class="sidebar-link-text">Logout</span></button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg></button>
+          <div class="date-chip"><span data-current-date>Loading date...</span></div>
+        </div>
+        <div class="topbar-right">
+          <div class="profile-btn" style="cursor:default;">
+            <span class="avatar" id="userAvatar" aria-hidden="true">--</span>
+            <span class="profile-meta"><span class="profile-name" id="userDisplayName">Loading...</span><span class="profile-role" id="userRoleLabel">User</span></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <a href="teachers.html" class="back-link">&larr; Back to Teachers &amp; Staff</a>
+
+        <div id="profileStatePanel" class="card state-panel">
+          <div class="state-spinner" aria-hidden="true"></div>
+          <p>Loading staff profile...</p>
+        </div>
+
+        <div id="profileContent" class="hidden">
+          <section class="card profile-hero">
+            <div class="profile-identity">
+              <div class="profile-avatar-lg" id="profileAvatarBox">--</div>
+              <div>
+                <h1 id="profileFullName">Staff Name</h1>
+                <div class="profile-meta-chips">
+                  <span id="profileEmployeeId" class="badge badge-primary"></span>
+                  <span id="profileDesignationBadge" class="badge badge-neutral"></span>
+                  <span id="profileStatusBadge" class="badge badge-success"></span>
+                  <span id="profileAccountBadge" class="badge badge-neutral"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-actions hidden" id="adminProfileActions">
+              <button type="button" class="btn btn-secondary btn-sm" id="createAccountBtn">Create Login Account</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="manageAssignmentsBtn">Assignments</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="changeStatusBtn">Change Status</button>
+              <a href="#" class="btn btn-primary btn-sm" id="editTeacherLink">Edit</a>
+              <button type="button" class="btn btn-danger btn-sm" id="archiveTeacherBtn">Archive</button>
+            </div>
+          </section>
+
+          <section class="profile-grid">
+            <article class="panel-card">
+              <div class="panel-header"><h2 class="panel-title">Personal &amp; Contact Details</h2></div>
+              <div class="panel-body"><dl class="info-list" id="personalInfoList"></dl></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-header"><h2 class="panel-title">Employment &amp; Qualifications</h2></div>
+              <div class="panel-body">
+                <dl class="info-list" id="employmentInfoList"></dl>
+                <div id="salarySection" class="mt-3"></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="profile-grid">
+            <article class="panel-card">
+              <div class="panel-header"><h2 class="panel-title">Assigned Classes &amp; Sections</h2></div>
+              <div class="panel-body" id="assignedClassesContainer"></div>
+            </article>
+            <article class="panel-card">
+              <div class="panel-header"><h2 class="panel-title">Assigned Subjects</h2></div>
+              <div class="panel-body" id="assignedSubjectsContainer"></div>
+            </article>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-header"><div><h2 class="panel-title">Employee Documents</h2><p class="panel-subtitle">Protected files accessible only to authorized roles.</p></div></div>
+            <div class="panel-body" id="documentsContainer"></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="dashboard-footer">
+        <span>&copy; 2026 SmartSchool Management System</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/teacher-profile.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

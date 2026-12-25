@@ -1,0 +1,324 @@
+/* ==========================================================================
+   SmartSchool Full Transparent Dark Theme (glass-theme.css)
+   Default dark ambient canvas with ultra-transparent frosted surfaces and
+   crisp high-contrast light text across every page.
+   ========================================================================== */
+
+:root,
+html[data-color-mode="dark"] {
+  --glass-bg: rgba(8, 14, 30, 0.22);
+  --glass-bg-strong: rgba(8, 14, 30, 0.56);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.04);
+  --glass-bg-hover: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(148, 163, 184, 0.2);
+  --glass-border-strong: rgba(148, 163, 184, 0.34);
+  --glass-shadow: 0 12px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-blur: blur(16px) saturate(150%);
+  --glass-page-bg:
+    radial-gradient(circle at 15% 18%, rgba(37, 99, 235, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.18), transparent 40%),
+    radial-gradient(circle at 75% 88%, rgba(16, 185, 129, 0.14), transparent 42%),
+    linear-gradient(145deg, #020617 0%, #071022 48%, #040914 100%);
+
+  /* Dark high-contrast tokens across all pages */
+  --t-bg: transparent;
+  --t-surface: rgba(8, 14, 30, 0.22);
+  --t-surface-subtle: rgba(255, 255, 255, 0.04);
+  --t-surface-hover: rgba(255, 255, 255, 0.09);
+  --t-border: rgba(148, 163, 184, 0.2);
+  --t-border-strong: rgba(148, 163, 184, 0.34);
+  --t-ink: #f8fafc;
+  --t-ink-secondary: #e2e8f0;
+  --t-ink-muted: #94a3b8;
+  --t-chart-grid: rgba(148, 163, 184, 0.16);
+  --t-chart-tick: #cbd5e1;
+
+  --color-bg: transparent;
+  --color-surface: rgba(8, 14, 30, 0.22);
+  --color-surface-subtle: rgba(255, 255, 255, 0.04);
+  --color-border: rgba(148, 163, 184, 0.2);
+  --color-border-strong: rgba(148, 163, 184, 0.34);
+  --color-text: #f8fafc;
+  --color-text-secondary: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-navy-900: #f8fafc;
+}
+
+/* Full dark ambient canvas on every page */
+html,
+body,
+body.dashboard-page {
+  background-color: #020617;
+  background-image: var(--glass-page-bg) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  color: #f8fafc !important;
+}
+
+.app-shell,
+.main-wrapper,
+.login-page,
+.login-form-panel,
+.signup-shell,
+.landing-section,
+.landing-section-white,
+.landing-hero {
+  background: transparent !important;
+}
+
+/* Ultra-transparent dark glass containers */
+.panel-card,
+.stat-card,
+.greeting-banner,
+.quick-action-card,
+.pending-action-card,
+.topbar,
+.landing-nav,
+.landing-footer,
+.feature-card,
+.hero-preview-card,
+.preview-stat,
+.preview-bars,
+.login-card,
+.signup-container,
+.signup-layout,
+.signup-art-panel,
+.school-scope-bar,
+.card,
+.table-card,
+.profile-card,
+.filter-bar,
+.receipt-sheet,
+.academic-subnav,
+.subnav,
+.portal-card,
+.info-item,
+.class-breakdown-card,
+#superAdminScopeMount .school-scope-bar {
+  background-color: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: #f8fafc !important;
+}
+
+/* Translucent dark login hero panel too */
+.login-brand-panel {
+  background: rgba(8, 14, 30, 0.3) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-right: 1px solid var(--glass-border) !important;
+}
+
+/* Slightly darker glass for overlays so menu text stays sharp */
+.dropdown-menu,
+.modal-card,
+.toast {
+  background-color: var(--glass-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--glass-border-strong) !important;
+  color: #f8fafc !important;
+}
+
+/* Full transparent dark glass sidebar */
+.sidebar,
+body.dashboard-page .sidebar {
+  background-color: rgba(6, 11, 25, 0.32) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-color: var(--glass-border) !important;
+}
+
+.floating-dock {
+  background-color: rgba(6, 11, 25, 0.45) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border-color: var(--glass-border-strong) !important;
+}
+
+/* Keep all headings, labels, links, and body text bright & readable */
+h1, h2, h3, h4, h5, h6,
+.panel-title,
+.stat-value,
+.brand-name,
+.feature-card h3,
+.hero-title,
+.preview-stat-value,
+.quick-action-card strong,
+.pending-action-card strong,
+.detail-value,
+.form-label,
+.login-card-header h1,
+.signup-header h1,
+.data-table strong,
+.dropdown-header strong,
+.profile-name,
+.calendar-month-label {
+  color: #f8fafc !important;
+}
+
+p,
+.panel-subtitle,
+.stat-label,
+.greeting-summary,
+.hero-subtitle,
+.feature-card p,
+.landing-nav-links a,
+.footer-links a,
+.text-muted,
+.school-scope-hint,
+.breadcrumb-nav,
+.breadcrumb-nav a,
+.profile-role,
+.detail-label,
+.checkbox-label,
+.signup-footer-link,
+.login-meta-bar a,
+.calendar-weekdays span {
+  color: #cbd5e1 !important;
+}
+
+.landing-nav-links a:hover,
+.footer-links a:hover,
+.breadcrumb-nav a:hover,
+.signup-footer-link a,
+.login-meta-bar a:hover,
+.forgot-link {
+  color: #60a5fa !important;
+}
+
+/* Translucent dark inputs, selects, buttons & chips */
+.form-control,
+.field-input,
+.filter-input,
+.filter-select,
+.search-input,
+.school-scope-input,
+.icon-btn,
+.profile-btn,
+.date-chip,
+.btn-secondary,
+.role-card-btn {
+  background-color: var(--glass-bg-subtle) !important;
+  color: #f8fafc !important;
+  border: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.form-control::placeholder,
+.field-input::placeholder,
+.filter-input::placeholder,
+.search-input::placeholder,
+.school-scope-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.form-control:focus,
+.field-input:focus,
+.filter-input:focus,
+.filter-select:focus,
+.search-input:focus,
+.school-scope-input:focus,
+.icon-btn:hover,
+.profile-btn:hover,
+.btn-secondary:hover {
+  background-color: var(--glass-bg-hover) !important;
+  border-color: rgba(96, 165, 250, 0.55) !important;
+}
+
+/* Transparent tables & rows */
+.data-table th,
+.data-table td,
+.data-table thead th,
+.notif-item,
+.dropdown-footer,
+.decision-item,
+.fee-goal-metric,
+.cal-event-row,
+.status-chip,
+.cal-day {
+  background-color: transparent !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+.data-table tbody tr:hover,
+.dropdown-link:hover,
+.notif-item:hover,
+.cal-day:hover {
+  background-color: var(--glass-bg-hover) !important;
+}
+
+.dropdown-link {
+  color: #e2e8f0 !important;
+}
+
+.dropdown-divider,
+.panel-header,
+.modal-header,
+.modal-footer,
+.dashboard-footer {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+.empty-state,
+.chart-empty-note {
+  color: #94a3b8 !important;
+}
+
+.dashboard-footer {
+  color: #94a3b8 !important;
+}
+
+/* Subtle dark glass alerts */
+.alert-info {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #dbeafe !important;
+}
+.alert-success {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #d1fae5 !important;
+}
+.alert-warning {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+  color: #fef3c7 !important;
+}
+.alert-danger,
+.error-state-box {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  color: #fee2e2 !important;
+}
+
+/* Print clean on white paper */
+@media print {
+  html,
+  body,
+  body.dashboard-page {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .panel-card,
+  .stat-card,
+  .greeting-banner,
+  .receipt-sheet,
+  .modal-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}

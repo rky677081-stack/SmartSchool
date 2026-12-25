@@ -1,0 +1,239 @@
+/* SmartSchool Part 10 — Timetable, Assignments, Library & Notifications */
+
+.p10-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.p10-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.p10-filter-bar .filter-input,
+.p10-filter-bar .filter-select {
+  min-width: 150px;
+}
+
+.p10-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Timetable Matrix */
+.timetable-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e2e8f0);
+  background: #fff;
+}
+
+.timetable-grid {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+.timetable-grid th,
+.timetable-grid td {
+  border: 1px solid #e2e8f0;
+  padding: 0.65rem 0.6rem;
+  vertical-align: top;
+  font-size: 0.84rem;
+}
+
+.timetable-grid thead th {
+  background: #0f172a;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.timetable-grid tbody th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 700;
+  width: 120px;
+  text-align: left;
+}
+
+.tt-cell {
+  background: #eff6ff;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  padding: 0.45rem 0.55rem;
+}
+
+.tt-subject {
+  font-weight: 700;
+  color: #0f172a;
+  display: block;
+}
+
+.tt-meta {
+  font-size: 0.74rem;
+  color: #475569;
+  display: block;
+  margin-top: 2px;
+}
+
+.tt-break-col {
+  background: #fef3c7 !important;
+  color: #92400e;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+/* Assignment attachments */
+.att-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.att-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.att-chip:hover {
+  background: #e2e8f0;
+  color: #1d4ed8;
+}
+
+/* Notifications feed */
+.notif-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notif-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  padding: 1rem 1.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: box-shadow 0.15s ease;
+}
+
+.notif-card.is-unread {
+  border-left: 4px solid #2563eb;
+  background: #f8fbff;
+}
+
+.notif-card:hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.notif-card-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.notif-card-msg {
+  margin: 0 0 0.5rem;
+  color: #334155;
+  font-size: 0.88rem;
+  white-space: pre-wrap;
+}
+
+.notif-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+/* Form helpers */
+.p10-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.p10-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.p10-checkbox-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.p10-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.84rem;
+  color: #475569;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+
+/* Print optimization for Timetables */
+@media print {
+  .sidebar,
+  .topbar,
+  .academic-subnav,
+  .page-actions,
+  .p10-filter-bar,
+  .school-scope-bar,
+  .no-print {
+    display: none !important;
+  }
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+  .content {
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .notif-card {
+    flex-direction: column;
+  }
+  .p10-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

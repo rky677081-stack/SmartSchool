@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620" width="1440" height="620" role="img" aria-label="Cartoon school illustration with building, trees, clouds, school bus, and students">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f7ff" />
+      <stop offset="65%" stop-color="#e3f2fd" />
+      <stop offset="100%" stop-color="#eefbf6" />
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdecd6" />
+      <stop offset="100%" stop-color="#b7e2c7" />
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a7dfb9" />
+      <stop offset="100%" stop-color="#8fd1a6" />
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf0" />
+      <stop offset="100%" stop-color="#f7ebd2" />
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4a28c" />
+      <stop offset="100%" stop-color="#e07a5f" />
+    </linearGradient>
+    <linearGradient id="busGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe066" />
+      <stop offset="100%" stop-color="#f5c042" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Pastel Sky -->
+  <rect width="1440" height="620" fill="url(#skyGrad)" />
+
+  <!-- Soft Sun (top right edge) -->
+  <circle cx="1310" cy="95" r="56" fill="#fff2b2" opacity="0.7" />
+  <circle cx="1310" cy="95" r="38" fill="#ffe680" opacity="0.85" />
+
+  <!-- Fluffy Clouds (kept near top corners/edges) -->
+  <g fill="#ffffff" opacity="0.88">
+    <!-- Top Left Cloud -->
+    <ellipse cx="145" cy="92" rx="52" ry="24" />
+    <ellipse cx="192" cy="84" rx="40" ry="28" />
+    <ellipse cx="105" cy="100" rx="34" ry="18" />
+    <ellipse cx="232" cy="100" rx="30" ry="16" />
+    <!-- Upper Mid-Left Small Cloud -->
+    <ellipse cx="420" cy="64" rx="36" ry="16" />
+    <ellipse cx="452" cy="58" rx="28" ry="20" />
+    <ellipse cx="395" cy="70" rx="24" ry="12" />
+    <!-- Top Right Cloud -->
+    <ellipse cx="1040" cy="78" rx="48" ry="20" />
+    <ellipse cx="1084" cy="70" rx="36" ry="26" />
+    <ellipse cx="1120" cy="84" rx="30" ry="15" />
+    <!-- Far Right Cloud -->
+    <ellipse cx="1290" cy="170" rx="42" ry="16" />
+    <ellipse cx="1325" cy="162" rx="30" ry="20" />
+  </g>
+
+  <!-- Distant Rolling Hills -->
+  <path d="M0,470 Q240,390 520,455 T1040,445 T1440,415 L1440,620 L0,620 Z" fill="url(#hillFar)" opacity="0.75" />
+
+  <!-- Near Soft Green Ground -->
+  <path d="M0,510 Q320,468 680,515 T1440,490 L1440,620 L0,620 Z" fill="url(#hillNear)" />
+
+  <!-- Winding Walkway / Road -->
+  <path d="M0,566 Q380,540 760,572 T1440,548 L1440,602 Q1020,620 680,606 T0,608 Z" fill="#e2e8f0" opacity="0.88" />
+  <path d="M24,586 Q380,562 760,590 T1420,572" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="18 16" stroke-linecap="round" opacity="0.75" />
+
+  <!-- Left Background Trees -->
+  <g transform="translate(38, 360)">
+    <rect x="26" y="102" width="16" height="62" rx="6" fill="#c09370" />
+    <circle cx="34" cy="82" r="36" fill="#81c79a" />
+    <circle cx="14" cy="96" r="24" fill="#95d5ad" />
+    <circle cx="54" cy="94" r="25" fill="#74bc8e" />
+    <circle cx="34" cy="56" r="24" fill="#9ddbb4" />
+  </g>
+
+  <!-- Cartoon School Building (lower-left edge) -->
+  <g transform="translate(106, 326)">
+    <!-- Side Wings -->
+    <rect x="0" y="96" width="88" height="120" rx="6" fill="url(#wallGrad)" stroke="#d9c6a3" stroke-width="2" />
+    <rect x="212" y="96" width="88" height="120" rx="6" fill="url(#wallGrad)" stroke="#d9c6a3" stroke-width="2" />
+    <polygon points="-10,98 44,64 98,98" fill="url(#roofGrad)" />
+    <polygon points="202,98 256,64 310,98" fill="url(#roofGrad)" />
+
+    <!-- Center Main Building -->
+    <rect x="76" y="64" width="148" height="152" rx="6" fill="url(#wallGrad)" stroke="#d9c6a3" stroke-width="2" />
+    <polygon points="64,66 150,20 236,66" fill="url(#roofGrad)" />
+
+    <!-- Clock Tower -->
+    <rect x="122" y="-12" width="56" height="44" rx="5" fill="#fffaf0" stroke="#d9c6a3" stroke-width="2" />
+    <polygon points="114,-10 150,-38 186,-10" fill="#e07a5f" />
+    <!-- Flagpole & Flag -->
+    <line x1="150" y1="-38" x2="150" y2="-76" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+    <path d="M150,-74 Q168,-80 184,-70 L184,-52 Q168,-62 150,-56 Z" fill="#60a5fa" />
+    <!-- Cute Clock -->
+    <circle cx="150" cy="10" r="14" fill="#ffffff" stroke="#93c5fd" stroke-width="2.5" />
+    <line x1="150" y1="10" x2="150" y2="2" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+    <line x1="150" y1="10" x2="157" y2="12" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Signboard -->
+    <rect x="108" y="80" width="84" height="22" rx="5" fill="#93c5fd" />
+    <text x="150" y="95" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" font-weight="800" fill="#ffffff" letter-spacing="1.2">SCHOOL</text>
+
+    <!-- Windows (soft sky glass) -->
+    <g fill="#bae6fd" stroke="#ffffff" stroke-width="3">
+      <!-- Left wing -->
+      <rect x="18" y="114" width="24" height="28" rx="4" />
+      <rect x="48" y="114" width="24" height="28" rx="4" />
+      <rect x="18" y="156" width="24" height="28" rx="4" />
+      <rect x="48" y="156" width="24" height="28" rx="4" />
+      <!-- Center -->
+      <rect x="96" y="116" width="26" height="28" rx="4" />
+      <rect x="178" y="116" width="26" height="28" rx="4" />
+      <!-- Right wing -->
+      <rect x="228" y="114" width="24" height="28" rx="4" />
+      <rect x="258" y="114" width="24" height="28" rx="4" />
+      <rect x="228" y="156" width="24" height="28" rx="4" />
+      <rect x="258" y="156" width="24" height="28" rx="4" />
+    </g>
+
+    <!-- Arched Main Door -->
+    <path d="M128,216 L128,176 A22,22 0 0 1 172,176 L172,216 Z" fill="#60a5fa" stroke="#ffffff" stroke-width="3" />
+    <line x1="150" y1="154" x2="150" y2="216" stroke="#ffffff" stroke-width="2" />
+    <circle cx="144" cy="190" r="2.5" fill="#fef08a" />
+    <circle cx="156" cy="190" r="2.5" fill="#fef08a" />
+    <!-- Step -->
+    <rect x="118" y="213" width="64" height="7" rx="3" fill="#cbd5e1" />
+  </g>
+
+  <!-- Shrubs around School -->
+  <g fill="#7bc998">
+    <ellipse cx="110" cy="542" rx="28" ry="16" />
+    <ellipse cx="138" cy="544" rx="22" ry="13" />
+    <ellipse cx="408" cy="540" rx="26" ry="15" />
+    <ellipse cx="436" cy="544" rx="20" ry="12" />
+  </g>
+
+  <!-- Cartoon Tree (mid-right background) -->
+  <g transform="translate(888, 396)">
+    <rect x="28" y="72" width="14" height="58" rx="5" fill="#c09370" />
+    <circle cx="35" cy="52" r="34" fill="#8ad0a2" />
+    <circle cx="16" cy="64" r="22" fill="#9cdab2" />
+    <circle cx="56" cy="62" r="22" fill="#7ac392" />
+  </g>
+
+  <!-- Far Right Tall Tree -->
+  <g transform="translate(1320, 324)">
+    <rect x="34" y="128" width="18" height="78" rx="6" fill="#be8e6b" />
+    <circle cx="43" cy="96" r="46" fill="#7ec998" />
+    <circle cx="14" cy="116" r="30" fill="#93d6ab" />
+    <circle cx="72" cy="114" r="28" fill="#6fb989" />
+    <circle cx="42" cy="58" r="30" fill="#9ee0b6" />
+  </g>
+
+  <!-- Yellow Cartoon School Bus (lower-right area) -->
+  <g transform="translate(1010, 444)">
+    <!-- Ground shadow -->
+    <ellipse cx="136" cy="126" rx="130" ry="11" fill="#94a3b8" opacity="0.32" />
+    <!-- Main body -->
+    <rect x="8" y="18" width="248" height="90" rx="20" fill="url(#busGrad)" stroke="#e5a929" stroke-width="2.5" />
+    <!-- Nose -->
+    <path d="M234,54 L268,58 Q278,60 278,72 L278,98 Q278,108 266,108 L234,108 Z" fill="url(#busGrad)" stroke="#e5a929" stroke-width="2.5" />
+    <!-- Stripe -->
+    <rect x="10" y="76" width="244" height="8" fill="#334155" opacity="0.72" />
+    <!-- Roof light -->
+    <rect x="218" y="12" width="16" height="8" rx="4" fill="#fb923c" />
+    <!-- Windows -->
+    <g fill="#dff4ff" stroke="#ffffff" stroke-width="2.5">
+      <rect x="26" y="34" width="38" height="32" rx="6" />
+      <rect x="74" y="34" width="38" height="32" rx="6" />
+      <rect x="122" y="34" width="38" height="32" rx="6" />
+      <rect x="170" y="34" width="38" height="32" rx="6" />
+      <rect x="218" y="34" width="30" height="32" rx="6" />
+    </g>
+    <!-- Door -->
+    <rect x="242" y="64" width="4" height="42" rx="2" fill="#d97706" opacity="0.55" />
+    <!-- Headlight -->
+    <circle cx="273" cy="88" r="6" fill="#fff7c2" stroke="#f59e0b" stroke-width="1.5" />
+    <!-- Taillight -->
+    <rect x="4" y="84" width="7" height="14" rx="3" fill="#f87171" />
+    <!-- Wheels -->
+    <g>
+      <circle cx="64" cy="108" r="21" fill="#475569" />
+      <circle cx="64" cy="108" r="9.5" fill="#e2e8f0" />
+      <circle cx="206" cy="108" r="21" fill="#475569" />
+      <circle cx="206" cy="108" r="9.5" fill="#e2e8f0" />
+    </g>
+  </g>
+
+  <!-- Friendly Cartoon Students with Backpacks -->
+  <!-- Student 1 (near school entrance, coral backpack) -->
+  <g transform="translate(500, 488)">
+    <ellipse cx="18" cy="78" rx="14" ry="4" fill="#64748b" opacity="0.22" />
+    <!-- Backpack -->
+    <rect x="2" y="30" width="16" height="24" rx="6" fill="#f48c72" />
+    <!-- Legs -->
+    <line x1="14" y1="58" x2="10" y2="75" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+    <line x1="22" y1="58" x2="27" y2="75" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+    <!-- Shirt -->
+    <rect x="9" y="30" width="18" height="28" rx="7" fill="#60a5fa" />
+    <!-- Head & Hair -->
+    <circle cx="18" cy="17" r="12" fill="#f6d5b8" />
+    <path d="M6,15 A12,12 0 0 1 30,15 L30,11 Q18,2 6,11 Z" fill="#5c4033" />
+    <!-- Arm waving -->
+    <line x1="26" y1="36" x2="36" y2="26" stroke="#f6d5b8" stroke-width="4.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Student 2 (center-left walking, teal backpack) -->
+  <g transform="translate(556, 496)">
+    <ellipse cx="16" cy="70" rx="12" ry="3.5" fill="#64748b" opacity="0.22" />
+    <rect x="0" y="27" width="14" height="22" rx="6" fill="#2dd4bf" />
+    <line x1="12" y1="52" x2="9" y2="68" stroke="#334155" stroke-width="4.5" stroke-linecap="round" />
+    <line x1="20" y1="52" x2="24" y2="68" stroke="#334155" stroke-width="4.5" stroke-linecap="round" />
+    <rect x="8" y="27" width="16" height="26" rx="6" fill="#a78bfa" />
+    <circle cx="16" cy="15" r="11" fill="#f1c7a4" />
+    <path d="M5,14 A11,11 0 0 1 27,14 Q16,2 5,14 Z" fill="#3b2f2f" />
+    <circle cx="5" cy="18" r="4" fill="#3b2f2f" />
+  </g>
+
+  <!-- Student 3 (near school bus, blue backpack) -->
+  <g transform="translate(946, 488)">
+    <ellipse cx="18" cy="78" rx="14" ry="4" fill="#64748b" opacity="0.22" />
+    <rect x="20" y="30" width="15" height="24" rx="6" fill="#3b82f6" />
+    <line x1="13" y1="58" x2="10" y2="75" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+    <line x1="21" y1="58" x2="25" y2="75" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+    <rect x="9" y="30" width="18" height="28" rx="7" fill="#fbbf24" />
+    <circle cx="18" cy="17" r="12" fill="#e9bc96" />
+    <path d="M6,15 A12,12 0 0 1 30,15 Q18,1 6,15 Z" fill="#2f2424" />
+  </g>
+
+  <!-- Tiny Soft Grass Tufts -->
+  <g fill="#75c592" opacity="0.7">
+    <circle cx="640" cy="542" r="5" />
+    <circle cx="652" cy="545" r="4" />
+    <circle cx="790" cy="548" r="5" />
+    <circle cx="804" cy="544" r="4" />
+    <circle cx="1290" cy="534" r="6" />
+  </g>
+</svg>

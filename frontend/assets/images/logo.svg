@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="SmartSchool Logo">
+  <rect width="40" height="40" rx="10" fill="url(#ss-grad)"/>
+  <path d="M20 9L7 15.5L20 22L33 15.5L20 9Z" fill="#ffffff"/>
+  <path d="M12.5 19.6V25.6C12.5 27.6 15.9 29.8 20 29.8C24.1 29.8 27.5 27.6 27.5 25.6V19.6L20 23.3L12.5 19.6Z" fill="#dbeafe"/>
+  <path d="M30.5 17V24.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="30.5" cy="25.8" r="1.7" fill="#60a5fa"/>
+  <defs>
+    <linearGradient id="ss-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,175 @@
+/* ==========================================================================
+   SmartSchool Examination & Report Card Styles (exams.css)
+   Part 8: Extends style.css, dashboard.css, students.css, academic.css
+   ========================================================================== */
+
+.marks-input {
+  width: 78px;
+  height: 34px;
+  padding: 0 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-strong);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.marks-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+}
+
+.marks-input:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+}
+
+.report-card-sheet {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.rc-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.rc-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rc-brand img {
+  width: 48px;
+  height: 48px;
+}
+
+.rc-brand h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  color: #ffffff;
+}
+
+.rc-brand p {
+  margin: 0.15rem 0 0;
+  color: #bfdbfe;
+  font-size: 0.88rem;
+}
+
+.rc-body {
+  padding: 1.75rem 2rem;
+}
+
+.rc-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  margin-bottom: 1.5rem;
+}
+
+.rc-meta-item dt {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.rc-meta-item dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.rc-summary-box {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  margin-top: 1.25rem;
+}
+
+.rc-summary-item span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.rc-summary-item strong {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+  margin-top: 0.15rem;
+}
+
+.rc-remarks-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.rc-remark-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: 0.88rem;
+}
+
+.rc-signatures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.75rem;
+  text-align: center;
+}
+
+.rc-sig-line {
+  border-top: 1.5px solid #64748b;
+  padding-top: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 760px) {
+  .rc-meta-grid,
+  .rc-summary-box,
+  .rc-remarks-row,
+  .rc-signatures {
+    grid-template-columns: 1fr;
+  }
+  .rc-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  .rc-header {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

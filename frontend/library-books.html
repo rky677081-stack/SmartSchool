@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Books Catalog — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/dashboard.css" /><link rel="stylesheet" href="assets/css/students.css" /><link rel="stylesheet" href="assets/css/academic.css" /><link rel="stylesheet" href="assets/css/part10.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar"><div class="sidebar-header"><a href="dashboard.html" class="brand"><img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" /><span class="brand-text"><span class="brand-name">SmartSchool</span><span class="brand-sub">Library</span></span></a><button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times;</button></div><nav class="sidebar-nav" id="p10SidebarNav"></nav><div class="sidebar-footer"><button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn"><span class="sidebar-link-text">Logout</span></button></div></aside>
+    <div class="main-wrapper">
+      <header class="topbar"><div class="topbar-left"><button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="date-chip"><span data-current-date></span></div></div><div class="topbar-right"><div class="profile-btn" style="cursor:default;"><span class="avatar" id="userAvatar">--</span><span class="profile-meta"><span class="profile-name" id="userDisplayName"></span><span class="profile-role" id="userRoleLabel"></span></span></div></div></header>
+      <main class="content">
+        <div class="page-header"><div><h1>Library Books Catalog</h1><p class="page-subtitle">Search by title, author, ISBN, category, or accession number.</p></div><div class="page-actions" id="catalogActions"></div></div>
+        <nav class="academic-subnav" id="p10Subnav"></nav>
+        <div id="schoolScopeMount"></div>
+        <div id="pageAlert"></div>
+
+        <section class="panel-card mb-3">
+          <div class="panel-body">
+            <div class="p10-filter-bar">
+              <input type="search" id="bookSearch" class="filter-input" placeholder="Search title, author, ISBN, accession..." />
+              <select id="catFilter" class="filter-select"><option value="">All Categories</option></select>
+              <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.84rem;"><input type="checkbox" id="availOnly" /> Available only</label>
+              <button type="button" class="btn btn-primary btn-sm" id="searchBooksBtn">Search</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Accession #</th><th>Title / Author</th><th>ISBN</th><th>Category</th><th>Copies (Avail/Total)</th><th>Shelf</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="booksBody"><tr><td colspan="8" class="empty-state">Loading books...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="panel-body"><div class="p10-pagination" id="booksPagination"></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/part10-common.js"></script><script src="assets/js/library-books.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

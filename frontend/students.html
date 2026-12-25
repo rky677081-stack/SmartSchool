@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students — SmartSchool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/students.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Shared Dark Navy Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="brand" aria-label="SmartSchool Dashboard">
+          <img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" />
+          <span class="brand-text">
+            <span class="brand-name">SmartSchool</span>
+            <span class="brand-sub">Portal</span>
+          </span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <div class="nav-section-label">Overview</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html" class="sidebar-link" data-nav-key="dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span class="sidebar-link-text">Dashboard</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-section-label">Academics</div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="students.html" class="sidebar-link is-active" data-nav-key="students" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span class="sidebar-link-text">Students</span>
+            </a>
+          </li>
+          <li id="navAddStudentItem">
+            <a href="add-student.html" class="sidebar-link" data-nav-key="add-student">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+              <span class="sidebar-link-text">Add Student</span>
+            </a>
+          </li>
+          <li>
+            <a href="teachers.html" class="sidebar-link" data-nav-key="teachers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <span class="sidebar-link-text">Teachers &amp; Staff</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span class="sidebar-link-text">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="date-chip">
+            <span data-current-date>Loading date...</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="profile-btn" style="cursor:default;">
+            <span class="avatar" id="userAvatar" aria-hidden="true">--</span>
+            <span class="profile-meta">
+              <span class="profile-name" id="userDisplayName">Loading...</span>
+              <span class="profile-role" id="userRoleLabel">User</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <div class="page-title-row">
+              <h1>Student Management</h1>
+            </div>
+            <p class="page-subtitle">Search, filter, admit, view, edit, and safely manage student records.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshStudentsBtn">Refresh</button>
+            <a href="add-student.html" class="btn btn-primary btn-sm hidden" id="addStudentBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Add Student
+            </a>
+          </div>
+        </div>
+
+        <!-- Inline Error Alert -->
+        <div id="studentsAlertArea" class="mb-3" aria-live="polite"></div>
+
+        <!-- Real MongoDB Statistics Cards -->
+        <section class="student-stats-grid" aria-label="Student Statistics">
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <div>
+                <span class="stat-label">Total Students</span>
+                <p class="stat-value" id="statTotalStudents">—</p>
+              </div>
+              <div class="stat-icon is-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <div>
+                <span class="stat-label">Active Students</span>
+                <p class="stat-value" id="statActiveStudents">—</p>
+              </div>
+              <div class="stat-icon is-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <div>
+                <span class="stat-label">Inactive / Other</span>
+                <p class="stat-value" id="statInactiveStudents">—</p>
+              </div>
+              <div class="stat-icon is-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <div>
+                <span class="stat-label">New Admissions (30d)</span>
+                <p class="stat-value" id="statNewAdmissions">—</p>
+              </div>
+              <div class="stat-icon is-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <line x1="19" y1="8" x2="19" y2="14" />
+                  <line x1="22" y1="11" x2="16" y2="11" />
+                </svg>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Class-wise Breakdown -->
+        <section class="card class-breakdown-card" aria-label="Class-wise student count">
+          <div class="class-breakdown-header">
+            <h2>Class-wise Student Count</h2>
+            <span class="text-muted" style="font-size:0.78rem;">Click a class to filter</span>
+          </div>
+          <div class="class-chips-wrap" id="classBreakdownWrap">
+            <span class="text-muted" style="font-size:0.84rem;">Loading class counts...</span>
+          </div>
+        </section>
+
+        <!-- Students Table Card -->
+        <section class="panel-card" aria-label="Student Records">
+          <form class="filters-bar" id="studentFiltersForm">
+            <div class="filter-field">
+              <label for="searchQuery">Search</label>
+              <input type="search" id="searchQuery" class="filter-input" placeholder="Name, admission #, email, guardian..." />
+            </div>
+
+            <div class="filter-field">
+              <label for="filterClass">Class</label>
+              <select id="filterClass" class="filter-select">
+                <option value="">All Classes</option>
+                <option value="Grade 1">Grade 1</option>
+                <option value="Grade 2">Grade 2</option>
+                <option value="Grade 3">Grade 3</option>
+                <option value="Grade 4">Grade 4</option>
+                <option value="Grade 5">Grade 5</option>
+                <option value="Grade 6">Grade 6</option>
+                <option value="Grade 7">Grade 7</option>
+                <option value="Grade 8">Grade 8</option>
+                <option value="Grade 9">Grade 9</option>
+                <option value="Grade 10">Grade 10</option>
+                <option value="Grade 11">Grade 11</option>
+                <option value="Grade 12">Grade 12</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterSection">Section</label>
+              <select id="filterSection" class="filter-select">
+                <option value="">All Sections</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterStatus">Status</label>
+              <select id="filterStatus" class="filter-select">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Graduated">Graduated</option>
+                <option value="Transferred">Transferred</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="filterSession">Session</label>
+              <input type="text" id="filterSession" class="filter-input" placeholder="e.g. 2026-2027" />
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="resetFiltersBtn" style="height:38px;">Clear</button>
+          </form>
+
+          <div id="studentsStatePanel" class="state-panel hidden"></div>
+
+          <div class="table-scroll" id="studentsTableWrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col">Admission #</th>
+                  <th scope="col">Class / Section</th>
+                  <th scope="col">Session</th>
+                  <th scope="col">Guardian Contact</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar" id="paginationBar">
+            <span id="paginationSummary">Showing 0 students</span>
+            <div class="pagination-controls">
+              <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn" disabled>&larr; Prev</button>
+              <span class="page-indicator" id="pageIndicator">Page 1 / 1</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn" disabled>Next &rarr;</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="dashboard-footer">
+        <span>&copy; 2026 SmartSchool Management System</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/students.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

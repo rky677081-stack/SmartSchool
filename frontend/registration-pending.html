@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Pending — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/signup.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+</head>
+<body>
+  <main class="signup-shell">
+    <div class="signup-container" style="max-width:560px;text-align:center;">
+      <div class="signup-header">
+        <a href="index.html" class="brand"><img src="assets/images/logo.svg" alt="" width="38" height="38" /><span class="brand-text"><span class="brand-name">SmartSchool</span></span></a>
+        <h1>Registration Status</h1>
+        <p id="pendingIntro">Your account request is awaiting review by your school administrator.</p>
+      </div>
+      <div id="statusResult" class="mb-3"></div>
+      <form id="checkStatusForm" style="text-align:left;">
+        <div class="form-group"><label class="form-label" for="statusEmail">Check status by registered email</label><input type="email" id="statusEmail" class="form-control" required /></div>
+        <button type="submit" class="btn btn-primary btn-block mt-2">Check Registration Status</button>
+      </form>
+      <div class="signup-footer-link"><a href="login.html">Back to Login</a> &nbsp;•&nbsp; <a href="signup.html">Submit New Registration</a></div>
+    </div>
+  </main>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/registration-pending.js"></script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue" data-color-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SmartSchool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('smartschool_dashboard_prefs');
+        var prefs = raw ? JSON.parse(raw) : {};
+        var allowed = ['blue', 'green', 'pink', 'orange', 'purple'];
+        if (prefs && allowed.indexOf(prefs.theme) !== -1) {
+          document.documentElement.setAttribute('data-theme', prefs.theme);
+        }
+        document.documentElement.setAttribute('data-color-mode', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/dashboard-redesign.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body class="dashboard-page">
+  <div class="app-shell hidden" id="appShell" data-menu-style="sidebar">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Rounded Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="SmartSchool Home">
+          <img src="assets/images/logo.svg" alt="" class="brand-logo" width="34" height="34" />
+          <span class="brand-text">
+            <span class="brand-name">SmartSchool</span>
+            <span class="brand-sub">Management Suite</span>
+          </span>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar to icons" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Menu">
+        <div class="nav-section-label">Overview</div>
+        <ul class="sidebar-menu">
+          <li>
+            <button type="button" class="sidebar-link is-active" data-nav-key="dashboard" aria-current="page" title="Dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span class="sidebar-link-text">Dashboard</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-section-label">Academics</div>
+        <ul class="sidebar-menu">
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="students" title="Students">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span class="sidebar-link-text">Students</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Students shortcuts">
+              <li><a class="sidebar-sublink" href="students.html">All Students</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="add-student.html">Add Student</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="teachers" title="Teachers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <span class="sidebar-link-text">Teachers</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Teachers shortcuts">
+              <li><a class="sidebar-sublink" href="teachers.html">All Teachers</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="add-teacher.html">Add Teacher</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="classes" title="Classes &amp; Sections">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+              <span class="sidebar-link-text">Classes &amp; Sections</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Academics shortcuts">
+              <li><a class="sidebar-sublink" href="academic.html">Overview</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="academic-sessions.html">Sessions</a></li>
+              <li><a class="sidebar-sublink" href="classes.html">Classes</a></li>
+              <li><a class="sidebar-sublink" href="sections.html">Sections</a></li>
+              <li><a class="sidebar-sublink" href="subjects.html">Subjects</a></li>
+              <li><a class="sidebar-sublink" href="teacher-assignments.html">Teacher Assignments</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="attendance" title="Attendance">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              <span class="sidebar-link-text">Attendance</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Attendance shortcuts">
+              <li><a class="sidebar-sublink" href="attendance.html">Student Attendance</a></li>
+              <li><a class="sidebar-sublink" href="teacher-attendance.html">Teacher Attendance</a></li>
+              <li><a class="sidebar-sublink" href="leave-management.html">Leave Management</a></li>
+              <li><a class="sidebar-sublink" href="attendance-reports.html">Attendance Reports</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="examinations" title="Examinations">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span class="sidebar-link-text">Examinations</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Examinations shortcuts">
+              <li><a class="sidebar-sublink" href="examinations.html">Examinations</a></li>
+              <li><a class="sidebar-sublink" href="exam-schedule.html">Exam Schedules</a></li>
+              <li><a class="sidebar-sublink" href="marks-entry.html">Marks Entry</a></li>
+              <li><a class="sidebar-sublink" href="results.html">Results</a></li>
+              <li><a class="sidebar-sublink" href="report-card.html">Report Card</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="timetable" title="Timetable">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span class="sidebar-link-text">Timetable</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Timetable shortcuts">
+              <li><a class="sidebar-sublink" href="timetable.html">Class Timetable</a></li>
+              <li><a class="sidebar-sublink" href="teacher-timetable.html">Teacher Timetable</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="periods.html">Periods</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="manage-timetable.html">Manage Timetable</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="assignments" title="Assignments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+              <span class="sidebar-link-text">Assignments</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Assignments shortcuts">
+              <li><a class="sidebar-sublink" href="assignments.html">All Assignments</a></li>
+              <li><a class="sidebar-sublink" href="create-assignment.html">Create Assignment</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="library" title="Library">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span class="sidebar-link-text">Library</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Library shortcuts">
+              <li><a class="sidebar-sublink" href="library.html">Overview</a></li>
+              <li><a class="sidebar-sublink" href="library-books.html">Books Catalog</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="add-book.html">Add Book</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="book-issue.html">Issue Book</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="book-return.html">Return &amp; Fines</a></li>
+              <li data-admin-only="true"><a class="sidebar-sublink" href="library-reports.html">Reports</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="nav-section-label">System</div>
+        <ul class="sidebar-menu">
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="fees" title="Fees">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+              <span class="sidebar-link-text">Fees</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Fees shortcuts">
+              <li><a class="sidebar-sublink" href="fees.html">Fees Overview</a></li>
+              <li><a class="sidebar-sublink" href="fee-categories.html">Categories</a></li>
+              <li><a class="sidebar-sublink" href="fee-structures.html">Structures</a></li>
+              <li><a class="sidebar-sublink" href="student-fees.html">Assignments</a></li>
+              <li><a class="sidebar-sublink" href="fee-invoices.html">Invoices</a></li>
+              <li><a class="sidebar-sublink" href="fee-payments.html">Payments</a></li>
+              <li><a class="sidebar-sublink" href="fee-concessions.html">Concessions</a></li>
+            </ul>
+          </li>
+          <li class="has-submenu">
+            <button type="button" class="sidebar-link" data-nav-key="notifications" title="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="sidebar-link-text">Notifications</span>
+              <span class="sidebar-badge-count hidden" id="sidebarNotifCount">0</span>
+            </button>
+            <ul class="sidebar-submenu" aria-label="Notifications shortcuts">
+              <li><a class="sidebar-sublink" href="notifications.html">My Notifications</a></li>
+              <li><a class="sidebar-sublink" href="announcements.html">Announcements</a></li>
+              <li><a class="sidebar-sublink" href="create-announcement.html">New Announcement</a></li>
+            </ul>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link" data-nav-key="reports" title="Reports">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              <span class="sidebar-link-text">Reports</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="sidebar-link" data-nav-key="settings" title="Settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span class="sidebar-link-text">Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-link is-dock-switch" id="switchToDockBtn" title="Switch to Floating Bottom Dock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <rect x="6" y="15" width="12" height="2.5" rx="1" />
+          </svg>
+          <span class="sidebar-link-text">Use Bottom Dock</span>
+        </button>
+        <button type="button" class="sidebar-link is-logout" data-nav-key="logout" title="Logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span class="sidebar-link-text">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <a href="index.html" class="topbar-brand-dock" aria-label="SmartSchool Home">
+            <img src="assets/images/logo.svg" alt="" width="28" height="28" />
+            <span>SmartSchool</span>
+          </a>
+
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">SmartSchool</a></li>
+              <li aria-hidden="true">/</li>
+              <li><span>Overview</span></li>
+              <li aria-hidden="true">/</li>
+              <li class="is-current" aria-current="page">Dashboard</li>
+            </ol>
+          </nav>
+
+          <div class="search-box" role="search">
+            <label for="dashboardSearch" class="sr-only">Search dashboard records</label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="dashboardSearch"
+              class="search-input"
+              placeholder="Search admissions, exams..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search">&times;</button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Theme & Layout Picker -->
+          <div class="dropdown">
+            <button
+              type="button"
+              class="icon-btn"
+              id="themeToggleBtn"
+              aria-label="Choose accent color and menu style"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="themeDropdown"
+              title="Themes &amp; layout"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+              </svg>
+            </button>
+
+            <div class="dropdown-menu theme-popover" id="themeDropdown" role="region" aria-label="Theme and Navigation Settings">
+              <p class="theme-popover-title">Color Theme</p>
+              <div class="theme-swatches" role="group" aria-label="Select dashboard theme">
+                <button type="button" class="theme-swatch" data-theme-choice="blue" aria-pressed="true">
+                  <span class="swatch-dot is-blue" aria-hidden="true"></span>Blue
+                </button>
+                <button type="button" class="theme-swatch" data-theme-choice="green" aria-pressed="false">
+                  <span class="swatch-dot is-green" aria-hidden="true"></span>Green
+                </button>
+                <button type="button" class="theme-swatch" data-theme-choice="pink" aria-pressed="false">
+                  <span class="swatch-dot is-pink" aria-hidden="true"></span>Pink
+                </button>
+                <button type="button" class="theme-swatch" data-theme-choice="orange" aria-pressed="false">
+                  <span class="swatch-dot is-orange" aria-hidden="true"></span>Orange
+                </button>
+                <button type="button" class="theme-swatch" data-theme-choice="purple" aria-pressed="false">
+                  <span class="swatch-dot is-purple" aria-hidden="true"></span>Purple
+                </button>
+              </div>
+              <p class="theme-popover-title">Navigation Style</p>
+              <div class="menu-style-switch" role="group" aria-label="Select navigation style">
+                <button type="button" class="menu-style-btn is-active" data-menu-choice="sidebar" aria-pressed="true">Sidebar</button>
+                <button type="button" class="menu-style-btn" data-menu-choice="dock" aria-pressed="false">Bottom Dock</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notification Dropdown -->
+          <div class="dropdown">
+            <button
+              type="button"
+              class="icon-btn"
+              id="notifToggleBtn"
+              aria-label="Open notifications"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="notifDropdown"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span class="notif-count hidden" id="notifCountBadge">0</span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-wide" id="notifDropdown" role="region" aria-label="Notifications">
+              <div class="dropdown-header">
+                <strong>Notifications</strong>
+                <button type="button" class="dropdown-action-link" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <div class="dropdown-list" id="notifList"></div>
+              <div class="dropdown-footer">
+                <button type="button" class="dropdown-action-link" id="viewAllNotifBtn">View All Notifications &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown">
+            <button
+              type="button"
+              class="profile-btn"
+              id="profileToggleBtn"
+              aria-label="Open user profile menu"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="profileDropdown"
+            >
+              <span class="avatar" id="userAvatar" aria-hidden="true">--</span>
+              <span class="profile-meta">
+                <span class="profile-name" id="userDisplayName">Verifying...</span>
+                <span class="profile-role" id="userRoleLabel">Checking session</span>
+              </span>
+              <svg class="profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <div class="dropdown-menu" id="profileDropdown" role="menu" aria-label="User Menu">
+              <div class="dropdown-header">
+                <div>
+                  <strong id="dropdownUserName">Loading...</strong>
+                  <div class="text-muted" id="dropdownUserEmail" style="font-size: 0.75rem;">Checking session...</div>
+                </div>
+              </div>
+              <div class="dropdown-menu-list">
+                <button type="button" class="dropdown-link" role="menuitem" id="menuProfileInfo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  Profile Details
+                </button>
+                <button type="button" class="dropdown-link" role="menuitem" id="menuChangePasswordBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  Change Password
+                </button>
+                <button type="button" class="dropdown-link" role="menuitem" id="menuSettingsBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                  </svg>
+                  Settings
+                </button>
+                <div class="dropdown-divider"></div>
+                <button type="button" class="dropdown-link is-danger" role="menuitem" id="menuLogoutBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                  </svg>
+                  Logout
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="content">
+        <!-- Greeting + Action Summary -->
+        <section class="greeting-banner" aria-label="Welcome and Action Summary">
+          <div>
+            <h1 id="greetingHeading">Welcome back</h1>
+            <p class="greeting-summary" id="greetingSummary">Loading live school data...</p>
+          </div>
+          <div class="greeting-actions">
+            <span class="date-chip" aria-label="Current Date">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span data-current-date>Loading date...</span>
+            </span>
+            <button type="button" class="btn btn-primary btn-sm" id="printSummaryBtn">Print Summary</button>
+          </div>
+        </section>
+
+        <!-- Super Admin Scope, Error/Alert Area, Search Feedback -->
+        <div id="superAdminScopeMount"></div>
+        <div id="dashboardAlertArea" aria-live="polite"></div>
+        <div class="search-banner hidden" id="searchBanner" role="status" aria-live="polite">
+          <span id="searchBannerText"></span>
+          <button type="button" class="btn btn-secondary btn-sm" id="searchBannerReset">Clear filter</button>
+        </div>
+
+        <!-- 4 Summary Cards -->
+        <section class="stats-grid is-four-col" aria-label="Summary Statistics">
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <div>
+                <span class="stat-label">Total Students</span>
+                <p class="stat-value" id="statStudentsValue">...</p>
+              </div>
+              <div class="stat-icon is-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-card-footer">
+              <span class="stat-trend is-up" id="statStudentsSub">Loading...</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <div>
+                <span class="stat-label">Total Teachers</span>
+                <p class="stat-value" id="statTeachersValue">...</p>
+              </div>
+              <div class="stat-icon is-purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-card-footer">
+              <span class="stat-trend is-up" id="statTeachersSub">Loading...</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <div>
+                <span class="stat-label">Today's Attendance</span>
+                <p class="stat-value" id="statAttendanceValue">...</p>
+              </div>
+              <div class="stat-icon is-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-card-footer">
+              <span class="stat-trend is-up" id="statAttendanceSub">Loading...</span>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-card-top">
+              <div>
+                <span class="stat-label">Fees Collected</span>
+                <p class="stat-value" id="statFeesCollectedValue">...</p>
+              </div>
+              <div class="stat-icon is-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9" />
+                </svg>
+              </div>
+            </div>
+            <div class="stat-card-footer">
+              <span class="stat-trend is-neutral" id="statFeesCollectedSub">Loading...</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions-row" id="quickActionsSection" aria-label="Quick Actions">
+          <a href="add-student.html" class="quick-action-card" id="qaAddStudent">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <line x1="20" y1="8" x2="20" y2="14" />
+                <line x1="23" y1="11" x2="17" y2="11" />
+              </svg>
+            </span>
+            <div>
+              <strong>Add Student</strong>
+              <span>Open student admission form</span>
+            </div>
+          </a>
+
+          <a href="add-teacher.html" class="quick-action-card" id="qaAddTeacher">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <line x1="12" y1="16" x2="12" y2="22" />
+                <line x1="9" y1="19" x2="15" y2="19" />
+              </svg>
+            </span>
+            <div>
+              <strong>Add Teacher</strong>
+              <span>Register new faculty or staff</span>
+            </div>
+          </a>
+
+          <a href="attendance.html" class="quick-action-card" id="qaMarkAttendance">
+            <span class="quick-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </span>
+            <div>
+              <strong>Mark Attendance</strong>
+              <span>Take daily class attendance</span>
+            </div>
+          </a>
+        </section>
+
+        <!-- Pending Actions -->
+        <section class="pending-actions-grid" id="pendingActionsSection" aria-label="Pending Actions">
+          <a href="registration-requests.html" class="pending-action-card" id="pendingRegCard">
+            <div>
+              <strong>Registration Requests</strong>
+              <small id="pendingRegSub">Loading pending approvals...</small>
+            </div>
+            <span class="pending-action-count" id="pendingRegCount">...</span>
+          </a>
+
+          <a href="fee-invoices.html?status=Overdue" class="pending-action-card is-overdue" id="pendingOverdueCard">
+            <div>
+              <strong>Overdue Fees</strong>
+              <small id="pendingOverdueSub">Loading overdue invoices...</small>
+            </div>
+            <span class="pending-action-count" id="pendingOverdueCount">...</span>
+          </a>
+
+          <a href="leave-management.html" class="pending-action-card" id="pendingLeavesCard">
+            <div>
+              <strong>Pending Leave Requests</strong>
+              <small id="pendingLeavesSub">Loading leave applications...</small>
+            </div>
+            <span class="pending-action-count" id="pendingLeavesCount">...</span>
+          </a>
+        </section>
+
+        <!-- Charts Row: Fees Collected by Month & Attendance Last 7 Days -->
+        <section class="bento-grid" aria-label="Analytics Charts">
+          <div class="panel-card col-span-6">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Fees Collected by Month</h2>
+                <p class="panel-subtitle">Verified &amp; recorded payments (&#8377;, en-IN)</p>
+              </div>
+              <a href="fee-reports.html" class="btn btn-secondary btn-sm" id="feeReportsLink">Fee Reports</a>
+            </div>
+            <div class="panel-body">
+              <div class="chart-wrapper">
+                <canvas id="feesByMonthChart" aria-label="Fees collected by month bar chart" role="img"></canvas>
+              </div>
+              <p class="chart-empty-note hidden" id="feesChartEmpty"></p>
+            </div>
+          </div>
+
+          <div class="panel-card col-span-6">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Attendance — Last 7 Days</h2>
+                <p class="panel-subtitle">Daily present, absent &amp; late counts</p>
+              </div>
+              <a href="attendance-reports.html" class="btn btn-secondary btn-sm">Reports</a>
+            </div>
+            <div class="panel-body">
+              <div class="chart-wrapper">
+                <canvas id="attendanceChart" aria-label="Attendance for the last 7 days bar chart" role="img"></canvas>
+              </div>
+              <p class="chart-empty-note hidden" id="attendanceChartEmpty"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Students by Class & Calendar -->
+        <section class="bento-grid" aria-label="Class Enrollment and School Calendar">
+          <div class="panel-card col-span-6">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Students by Class</h2>
+                <p class="panel-subtitle">Active database counts grouped by class</p>
+              </div>
+              <a href="students.html" class="btn btn-secondary btn-sm">Students</a>
+            </div>
+            <div class="panel-body">
+              <div class="chart-wrapper">
+                <canvas id="enrollmentChart" aria-label="Students by class bar chart" role="img"></canvas>
+              </div>
+              <p class="chart-empty-note hidden" id="enrollmentChartEmpty"></p>
+            </div>
+          </div>
+
+          <div class="panel-card col-span-6">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Calendar</h2>
+                <p class="panel-subtitle">Examinations &amp; notices from database</p>
+              </div>
+              <div class="calendar-controls">
+                <button type="button" class="icon-btn" id="calPrevBtn" aria-label="Previous month">&lsaquo;</button>
+                <span class="calendar-month-label" id="calMonthLabel">Month Year</span>
+                <button type="button" class="icon-btn" id="calNextBtn" aria-label="Next month">&rsaquo;</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="calTodayBtn">Today</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Monthly exams and notices calendar"></div>
+              <div class="calendar-legend" aria-hidden="true">
+                <span><i class="cal-dot is-exam"></i>Exam</span>
+                <span><i class="cal-dot is-event"></i>Notice / Event</span>
+              </div>
+              <div class="calendar-day-events" id="calendarDayEvents">
+                <div class="empty-state" style="padding:0.55rem;">Select a date to view scheduled items.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Student Admissions -->
+        <section class="bento-grid" aria-label="Recent Student Admissions">
+          <div class="panel-card col-span-12">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recent Student Admissions</h2>
+                <p class="panel-subtitle">Latest student records from database</p>
+              </div>
+              <a href="students.html" class="btn btn-secondary btn-sm">View All Students</a>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Student</th>
+                    <th scope="col">Class &amp; Section</th>
+                    <th scope="col">Admission Date</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="admissionsTableBody">
+                  <tr><td colspan="5" class="empty-state">Loading recent admissions...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="dashboard-footer">
+        <span>&copy; 2026 SmartSchool Management System</span>
+      </footer>
+    </div>
+
+    <!-- Floating Bottom Dock (shown when navigation style is "dock") -->
+    <nav class="floating-dock" id="floatingDock" aria-label="Floating Bottom Dock Navigation"></nav>
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

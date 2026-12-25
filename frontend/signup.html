@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SmartSchool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/signup.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+</head>
+<body>
+  <main class="signup-shell">
+    <div class="signup-layout">
+      <aside class="signup-art-panel" aria-hidden="true">
+        <img src="assets/images/signup-school.svg" alt="" class="signup-art-img" />
+      </aside>
+      <div class="signup-container">
+      <div class="signup-header">
+        <a href="index.html" class="brand"><img src="assets/images/logo.svg" alt="" width="38" height="38" /><span class="brand-text"><span class="brand-name">SmartSchool</span></span></a>
+        <h1>Create Your Smart School Account</h1>
+        <p>Select your role below and enter your school-issued registration code. Accounts require administrator approval before sign-in.</p>
+      </div>
+
+      <div class="role-selector-grid" role="tablist" aria-label="Select Account Type">
+        <button type="button" class="role-card-btn is-active" data-signup-role="STUDENT"><strong>Student Sign Up</strong><span>Link using Admission # &amp; Code</span></button>
+        <button type="button" class="role-card-btn" data-signup-role="PARENT"><strong>Parent Sign Up</strong><span>Track children with Parent Code</span></button>
+        <button type="button" class="role-card-btn" data-signup-role="TEACHER"><strong>Teacher Sign Up</strong><span>Link using Employee ID &amp; Code</span></button>
+      </div>
+
+      <div id="signupAlert" aria-live="polite"></div>
+
+      <!-- STUDENT FORM -->
+      <form id="studentSignupForm" data-role-panel="STUDENT">
+        <div class="signup-grid">
+          <div class="form-group"><label class="form-label" for="stFullName">Full Name *</label><input type="text" id="stFullName" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="stEmail">Email Address *</label><input type="email" id="stEmail" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="stMobile">Mobile Number *</label><input type="tel" id="stMobile" class="form-control" placeholder="+91 9876543210" required /></div>
+          <div class="form-group"><label class="form-label" for="stAdmission">Admission Number *</label><input type="text" id="stAdmission" class="form-control" placeholder="ADM-2026-001" required /></div>
+          <div class="form-group span-2"><label class="form-label" for="stCode">School Registration Code *</label><input type="text" id="stCode" class="form-control" placeholder="SM-ST-XXXX-XXXX-XXXX" required /></div>
+          <div class="form-group"><label class="form-label" for="stPassword">Password *</label><div class="pw-wrap"><input type="password" id="stPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="stPassword">Show</button></div><div class="strength-meter"><div class="strength-bar" id="stStrengthBar"></div></div><div class="strength-label" id="stStrengthLabel"></div></div>
+          <div class="form-group"><label class="form-label" for="stConfirmPassword">Confirm Password *</label><div class="pw-wrap"><input type="password" id="stConfirmPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="stConfirmPassword">Show</button></div></div>
+        </div>
+        <div class="form-group mt-2"><label class="checkbox-label"><input type="checkbox" id="stTerms" required /> <span>I agree to the SmartSchool Terms &amp; Conditions and understand my account awaits school approval.</span></label></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">Submit Student Registration</button>
+      </form>
+
+      <!-- PARENT FORM -->
+      <form id="parentSignupForm" data-role-panel="PARENT" class="hidden">
+        <div class="signup-grid">
+          <div class="form-group"><label class="form-label" for="prFullName">Parent Full Name *</label><input type="text" id="prFullName" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prEmail">Email Address *</label><input type="email" id="prEmail" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prMobile">Mobile Number *</label><input type="tel" id="prMobile" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prRelationship">Relationship with Student *</label><select id="prRelationship" class="form-control" required><option value="Father">Father</option><option value="Mother">Mother</option><option value="Guardian">Guardian</option><option value="Other">Other</option></select></div>
+          <div class="form-group"><label class="form-label" for="prAdmission">Child's Admission Number *</label><input type="text" id="prAdmission" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="prCode">Parent Registration Code *</label><input type="text" id="prCode" class="form-control" placeholder="SM-PR-XXXX-XXXX-XXXX" required /></div>
+          <div class="form-group"><label class="form-label" for="prPassword">Password *</label><div class="pw-wrap"><input type="password" id="prPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="prPassword">Show</button></div><div class="strength-meter"><div class="strength-bar" id="prStrengthBar"></div></div><div class="strength-label" id="prStrengthLabel"></div></div>
+          <div class="form-group"><label class="form-label" for="prConfirmPassword">Confirm Password *</label><div class="pw-wrap"><input type="password" id="prConfirmPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="prConfirmPassword">Show</button></div></div>
+        </div>
+        <p class="text-muted mt-2" style="font-size:0.78rem;">You can securely link additional children after approval inside the Parent Portal using administrator-issued child-link codes.</p>
+        <div class="form-group mt-2"><label class="checkbox-label"><input type="checkbox" id="prTerms" required /> <span>I agree to the Terms &amp; Conditions and authorize school verification of my child relationship.</span></label></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">Submit Parent Registration</button>
+      </form>
+
+      <!-- TEACHER FORM -->
+      <form id="teacherSignupForm" data-role-panel="TEACHER" class="hidden">
+        <div class="signup-grid">
+          <div class="form-group"><label class="form-label" for="tcFullName">Full Name *</label><input type="text" id="tcFullName" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="tcEmail">Email Address *</label><input type="email" id="tcEmail" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="tcMobile">Mobile Number *</label><input type="tel" id="tcMobile" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label" for="tcEmployeeId">Employee ID *</label><input type="text" id="tcEmployeeId" class="form-control" placeholder="EMP-2026-001" required /></div>
+          <div class="form-group"><label class="form-label" for="tcQualification">Qualification</label><input type="text" id="tcQualification" class="form-control" placeholder="e.g. M.Sc., B.Ed." /></div>
+          <div class="form-group"><label class="form-label" for="tcDepartment">Department</label><input type="text" id="tcDepartment" class="form-control" placeholder="e.g. Mathematics" /></div>
+          <div class="form-group span-2"><label class="form-label" for="tcCode">School Registration Code *</label><input type="text" id="tcCode" class="form-control" placeholder="SM-TC-XXXX-XXXX-XXXX" required /></div>
+          <div class="form-group"><label class="form-label" for="tcPassword">Password *</label><div class="pw-wrap"><input type="password" id="tcPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="tcPassword">Show</button></div><div class="strength-meter"><div class="strength-bar" id="tcStrengthBar"></div></div><div class="strength-label" id="tcStrengthLabel"></div></div>
+          <div class="form-group"><label class="form-label" for="tcConfirmPassword">Confirm Password *</label><div class="pw-wrap"><input type="password" id="tcConfirmPassword" class="form-control" required /><button type="button" class="pw-toggle" data-pw-toggle="tcConfirmPassword">Show</button></div></div>
+        </div>
+        <div class="form-group mt-2"><label class="checkbox-label"><input type="checkbox" id="tcTerms" required /> <span>I agree to the Terms &amp; Conditions and understand teacher permissions activate only after school approval.</span></label></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block mt-2">Submit Teacher Registration</button>
+      </form>
+
+      <div class="signup-footer-link">Already have an account? <a href="login.html">Login</a> &nbsp;•&nbsp; <a href="registration-pending.html">Check Registration Status</a></div>
+      </div>
+    </div>
+  </main>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/signup.js"></script>
+</body>
+</html>

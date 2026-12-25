@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — SmartSchool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/login.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+</head>
+<body>
+  <main class="login-page">
+    <!-- Left Branding Panel -->
+    <section class="login-brand-panel" aria-label="SmartSchool Overview">
+      <div>
+        <a href="index.html" class="brand" aria-label="Back to SmartSchool Home">
+          <img src="assets/images/logo.svg" alt="" class="brand-logo" width="40" height="40" />
+          <span class="brand-text">
+            <span class="brand-name">SmartSchool</span>
+            <span class="brand-sub">Management Suite</span>
+          </span>
+        </a>
+      </div>
+      <div class="login-hero-content">
+        <h2 class="login-hero-title">Everything your school needs in one calm workspace.</h2>
+        <p class="login-hero-copy">
+          Streamline daily attendance, student admissions, examinations, fee tracking, and academic
+          reporting from one secure administrative portal.
+        </p>
+
+        <ul class="login-highlights">
+          <li>
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </span>
+            <div>
+              <strong>Security-First Architecture</strong>
+              <span>Prepared for encrypted authentication and protected Express routes.</span>
+            </div>
+          </li>
+          <li>
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+              </svg>
+            </span>
+            <div>
+              <strong>Real-Time Insights Ready</strong>
+              <span>Interactive Chart.js dashboards built for live MongoDB Atlas data.</span>
+            </div>
+          </li>
+          <li>
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </span>
+            <div>
+              <strong>Responsive on Every Device</strong>
+              <span>Optimized layout for desktops, tablets, and mobile phones.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="login-brand-footer">
+        <span data-current-date>Loading date...</span>
+        <span>&copy; 2026 SmartSchool</span>
+      </div>
+    </section>
+
+    <!-- Right Form Panel -->
+    <section class="login-form-panel" aria-label="Sign In Form">
+      <div class="login-card">
+        <div class="login-mobile-brand">
+          <a href="index.html" class="brand">
+            <img src="assets/images/logo.svg" alt="" class="brand-logo" width="38" height="38" />
+            <span class="brand-text">
+              <span class="brand-name">SmartSchool</span>
+              <span class="brand-sub">Management Suite</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="login-card-header">
+          <h1>Welcome back</h1>
+          <p>Sign in to access your SmartSchool dashboard.</p>
+        </div>
+
+        <!-- Inline Alert Area -->
+        <div class="login-alert-area" id="loginAlertArea" aria-live="polite"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Email address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                class="form-control"
+                placeholder="admin@smartschool.edu"
+                autocomplete="email"
+                required
+                aria-describedby="emailError"
+              />
+            </div>
+            <span class="field-error" id="emailError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                class="form-control has-toggle"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+                minlength="6"
+                aria-describedby="passwordError"
+              />
+              <button
+                type="button"
+                id="togglePasswordBtn"
+                class="password-toggle"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <span class="field-error" id="passwordError" role="alert"></span>
+          </div>
+
+          <div class="form-row-between">
+            <label class="checkbox-label" for="rememberMe">
+              <input type="checkbox" id="rememberMe" name="rememberMe" />
+              <span>Remember me</span>
+            </label>
+
+            <button type="button" class="forgot-link" id="forgotPasswordBtn">
+              Forgot password?
+            </button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmitBtn">
+            <span class="spinner hidden" id="loginSubmitSpinner" aria-hidden="true"></span>
+            <span id="loginSubmitText">Sign In</span>
+          </button>
+        </form>
+
+        <div class="alert alert-info mt-4 mb-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" />
+          </svg>
+          <div>
+            <strong>New Student, Parent, or Teacher?</strong>
+            <a href="signup.html" style="font-weight:700;color:#1d4ed8;">Create Your SmartSchool Account</a>
+            using your school-issued registration code. Admin accounts are managed separately.
+          </div>
+        </div>
+      </div>
+
+      <div class="login-meta-bar">
+        <a href="index.html">&larr; Back to Home</a>
+        <!-- <span class="health-pill" data-health-badge data-health-format="short" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-health-label>Checking API...</span>
+        </span> -->
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

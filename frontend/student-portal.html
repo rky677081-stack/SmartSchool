@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/dashboard.css" /><link rel="stylesheet" href="assets/css/students.css" /><link rel="stylesheet" href="assets/css/academic.css" /><link rel="stylesheet" href="assets/css/part10.css" /><link rel="stylesheet" href="assets/css/portals.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar"><div class="sidebar-header"><a href="student-portal.html" class="brand"><img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" /><span class="brand-text"><span class="brand-name">SmartSchool</span><span class="brand-sub">Student Portal</span></span></a><button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times;</button></div><nav class="sidebar-nav" id="portalSidebarNav"></nav><div class="sidebar-footer"><button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn"><span class="sidebar-link-text">Logout</span></button></div></aside>
+    <div class="main-wrapper">
+      <header class="topbar"><div class="topbar-left"><button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="date-chip"><span data-current-date></span></div></div><div class="topbar-right"><div class="profile-btn" style="cursor:default;"><span class="avatar" id="userAvatar">--</span><span class="profile-meta"><span class="profile-name" id="userDisplayName"></span><span class="profile-role" id="userRoleLabel"></span></span></div></div></header>
+      <main class="content">
+        <div id="pageAlert"></div>
+        <section class="portal-hero" id="stuHero"><div class="portal-hero-left"><div class="portal-avatar-lg" id="stuAvatar">--</div><div><h1 id="stuName">Loading...</h1><p id="stuMeta">Loading student profile...</p></div></div><a href="student-profile.html" class="btn btn-secondary btn-sm">View My Profile</a></section>
+
+        <section class="portal-stats-grid">
+          <article class="stat-card"><span class="stat-label">Attendance %</span><p class="stat-value text-success" id="stAttPct">0%</p></article>
+          <article class="stat-card"><span class="stat-label">Published Exams</span><p class="stat-value" id="stExams">0</p></article>
+          <article class="stat-card"><span class="stat-label">Pending Assignments</span><p class="stat-value" id="stPendingAssign">0</p></article>
+          <article class="stat-card"><span class="stat-label">Fee Balance</span><p class="stat-value text-danger" id="stFeeBal">&#8377;0.00</p></article>
+          <article class="stat-card"><span class="stat-label">Books Issued</span><p class="stat-value" id="stBooks">0</p></article>
+          <article class="stat-card"><span class="stat-label">Unread Alerts</span><p class="stat-value" id="stUnread">0</p></article>
+        </section>
+
+        <section class="p10-grid-2 mb-3">
+          <article class="panel-card"><div class="panel-header"><h2 class="panel-title">Attendance Trend</h2></div><div class="panel-body"><div class="chart-wrapper"><canvas id="stuAttChart"></canvas></div></div></article>
+          <article class="panel-card"><div class="panel-header"><h2 class="panel-title">Recent Exam Results</h2><a href="student-my-results.html" class="btn btn-secondary btn-sm">All Results</a></div><div class="panel-body" id="stuRecentResults"><div class="empty-state">No published results yet.</div></div></article>
+        </section>
+
+        <section class="p10-grid-2">
+          <article class="panel-card"><div class="panel-header"><h2 class="panel-title">Upcoming Assignments</h2><a href="student-my-assignments.html" class="btn btn-secondary btn-sm">Open</a></div><div class="table-scroll"><table class="data-table"><thead><tr><th>Title</th><th>Subject</th><th>Due</th><th>Status</th></tr></thead><tbody id="stuAssignBody"><tr><td colspan="4" class="empty-state">None</td></tr></tbody></table></div></article>
+          <article class="panel-card"><div class="panel-header"><h2 class="panel-title">Upcoming Examinations & Alerts</h2><a href="student-my-notifications.html" class="btn btn-secondary btn-sm">Inbox</a></div><div class="panel-body" id="stuAlertsBox"><div class="empty-state">No recent notifications.</div></div></article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/portal-common.js"></script><script src="assets/js/student-portal.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

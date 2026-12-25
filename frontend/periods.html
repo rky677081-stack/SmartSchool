@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Periods & Working Days — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" /><link rel="stylesheet" href="assets/css/dashboard.css" /><link rel="stylesheet" href="assets/css/students.css" /><link rel="stylesheet" href="assets/css/academic.css" /><link rel="stylesheet" href="assets/css/part10.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar"><div class="sidebar-header"><a href="dashboard.html" class="brand"><img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" /><span class="brand-text"><span class="brand-name">SmartSchool</span><span class="brand-sub">Timetable</span></span></a><button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times;</button></div><nav class="sidebar-nav" id="p10SidebarNav"></nav><div class="sidebar-footer"><button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn"><span class="sidebar-link-text">Logout</span></button></div></aside>
+    <div class="main-wrapper">
+      <header class="topbar"><div class="topbar-left"><button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="date-chip"><span data-current-date></span></div></div><div class="topbar-right"><div class="profile-btn" style="cursor:default;"><span class="avatar" id="userAvatar">--</span><span class="profile-meta"><span class="profile-name" id="userDisplayName"></span><span class="profile-role" id="userRoleLabel"></span></span></div></div></header>
+      <main class="content">
+        <div class="page-header"><div><h1>Periods & Working Days</h1><p class="page-subtitle">Configure school period timings, breaks, and active working days without overlaps.</p></div></div>
+        <nav class="academic-subnav" id="p10Subnav"></nav>
+        <div id="schoolScopeMount"></div>
+        <div id="pageAlert"></div>
+
+        <section class="panel-card mb-3">
+          <div class="panel-header"><h2 class="panel-title">Add Period</h2></div>
+          <div class="panel-body">
+            <form id="periodForm">
+              <div class="p10-form-grid">
+                <div class="form-group"><label class="form-label" for="pName">Period Name *</label><input type="text" id="pName" class="form-control" placeholder="e.g. Period 1 or Lunch Break" required /></div>
+                <div class="form-group"><label class="form-label" for="pNumber">Period Number *</label><input type="number" id="pNumber" class="form-control" min="1" max="20" required /></div>
+                <div class="form-group"><label class="form-label" for="pStart">Start Time *</label><input type="time" id="pStart" class="form-control" required /></div>
+                <div class="form-group"><label class="form-label" for="pEnd">End Time *</label><input type="time" id="pEnd" class="form-control" required /></div>
+              </div>
+              <div class="form-group mt-2"><label class="form-label">Working Days</label><div class="p10-checkbox-group" id="workingDaysGroup"></div></div>
+              <div class="form-group"><label style="display:inline-flex;align-items:center;gap:0.4rem;"><input type="checkbox" id="pIsBreak" /> Mark as Break / Lunch Period</label></div>
+              <button type="submit" class="btn btn-primary mt-2">Create Period</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-header"><h2 class="panel-title">Configured Periods</h2></div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Name</th><th>Time</th><th>Type</th><th>Working Days</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="periodsBody"><tr><td colspan="7" class="empty-state">Loading periods...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/config.js"></script><script src="assets/js/main.js"></script><script src="assets/js/part10-common.js"></script><script src="assets/js/periods.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+/* ==========================================================================
+   SmartSchool Full Transparent Dark Theme (glass-theme.css)
+   Default dark ambient canvas with ultra-transparent frosted surfaces and
+   crisp high-contrast light text across every legacy HTML page.
+   ========================================================================== */
+
+:root,
+html[data-color-mode="dark"] {
+  --glass-bg: rgba(8, 14, 30, 0.22);
+  --glass-bg-strong: rgba(8, 14, 30, 0.56);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.04);
+  --glass-bg-hover: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(148, 163, 184, 0.2);
+  --glass-border-strong: rgba(148, 163, 184, 0.34);
+  --glass-shadow: 0 12px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-blur: blur(16px) saturate(150%);
+  --glass-page-bg:
+    radial-gradient(circle at 15% 18%, rgba(37, 99, 235, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.18), transparent 40%),
+    radial-gradient(circle at 75% 88%, rgba(16, 185, 129, 0.14), transparent 42%),
+    linear-gradient(145deg, #020617 0%, #071022 48%, #040914 100%);
+
+  --t-bg: transparent;
+  --t-surface: rgba(8, 14, 30, 0.22);
+  --t-surface-subtle: rgba(255, 255, 255, 0.04);
+  --t-surface-hover: rgba(255, 255, 255, 0.09);
+  --t-border: rgba(148, 163, 184, 0.2);
+  --t-border-strong: rgba(148, 163, 184, 0.34);
+  --t-ink: #f8fafc;
+  --t-ink-secondary: #e2e8f0;
+  --t-ink-muted: #94a3b8;
+  --t-chart-grid: rgba(148, 163, 184, 0.16);
+  --t-chart-tick: #cbd5e1;
+
+  --color-bg: transparent;
+  --color-surface: rgba(8, 14, 30, 0.22);
+  --color-surface-subtle: rgba(255, 255, 255, 0.04);
+  --color-border: rgba(148, 163, 184, 0.2);
+  --color-border-strong: rgba(148, 163, 184, 0.34);
+  --color-text: #f8fafc;
+  --color-text-secondary: #e2e8f0;
+  --color-text-muted: #94a3b8;
+  --color-navy-900: #f8fafc;
+}
+
+html,
+body,
+body.dashboard-page {
+  background-color: #020617;
+  background-image: var(--glass-page-bg) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  color: #f8fafc !important;
+}
+
+.app-shell,
+.main-wrapper,
+.login-page,
+.login-form-panel,
+.signup-shell,
+.landing-section,
+.landing-section-white,
+.landing-hero {
+  background: transparent !important;
+}
+
+.panel-card,
+.stat-card,
+.greeting-banner,
+.quick-action-card,
+.pending-action-card,
+.topbar,
+.landing-nav,
+.landing-footer,
+.feature-card,
+.hero-preview-card,
+.preview-stat,
+.preview-bars,
+.login-card,
+.signup-container,
+.signup-layout,
+.signup-art-panel,
+.school-scope-bar,
+.card,
+.table-card,
+.profile-card,
+.filter-bar,
+.receipt-sheet,
+.academic-subnav,
+.subnav,
+.portal-card,
+.info-item,
+.class-breakdown-card,
+#superAdminScopeMount .school-scope-bar {
+  background-color: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: #f8fafc !important;
+}
+
+.login-brand-panel {
+  background: rgba(8, 14, 30, 0.3) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-right: 1px solid var(--glass-border) !important;
+}
+
+.dropdown-menu,
+.modal-card,
+.toast {
+  background-color: var(--glass-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid var(--glass-border-strong) !important;
+  color: #f8fafc !important;
+}
+
+.sidebar,
+body.dashboard-page .sidebar {
+  background-color: rgba(6, 11, 25, 0.32) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-color: var(--glass-border) !important;
+}
+
+.floating-dock {
+  background-color: rgba(6, 11, 25, 0.45) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border-color: var(--glass-border-strong) !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+.panel-title,
+.stat-value,
+.brand-name,
+.feature-card h3,
+.hero-title,
+.preview-stat-value,
+.quick-action-card strong,
+.pending-action-card strong,
+.detail-value,
+.form-label,
+.login-card-header h1,
+.signup-header h1,
+.data-table strong,
+.dropdown-header strong,
+.profile-name,
+.calendar-month-label {
+  color: #f8fafc !important;
+}
+
+p,
+.panel-subtitle,
+.stat-label,
+.greeting-summary,
+.hero-subtitle,
+.feature-card p,
+.landing-nav-links a,
+.footer-links a,
+.text-muted,
+.school-scope-hint,
+.breadcrumb-nav,
+.breadcrumb-nav a,
+.profile-role,
+.detail-label,
+.checkbox-label,
+.signup-footer-link,
+.login-meta-bar a,
+.calendar-weekdays span {
+  color: #cbd5e1 !important;
+}
+
+.landing-nav-links a:hover,
+.footer-links a:hover,
+.breadcrumb-nav a:hover,
+.signup-footer-link a,
+.login-meta-bar a:hover,
+.forgot-link {
+  color: #60a5fa !important;
+}
+
+.form-control,
+.field-input,
+.filter-input,
+.filter-select,
+.search-input,
+.school-scope-input,
+.icon-btn,
+.profile-btn,
+.date-chip,
+.btn-secondary,
+.role-card-btn {
+  background-color: var(--glass-bg-subtle) !important;
+  color: #f8fafc !important;
+  border: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.form-control::placeholder,
+.field-input::placeholder,
+.filter-input::placeholder,
+.search-input::placeholder,
+.school-scope-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.form-control:focus,
+.field-input:focus,
+.filter-input:focus,
+.filter-select:focus,
+.search-input:focus,
+.school-scope-input:focus,
+.icon-btn:hover,
+.profile-btn:hover,
+.btn-secondary:hover {
+  background-color: var(--glass-bg-hover) !important;
+  border-color: rgba(96, 165, 250, 0.55) !important;
+}
+
+.data-table th,
+.data-table td,
+.data-table thead th,
+.notif-item,
+.dropdown-footer,
+.decision-item,
+.fee-goal-metric,
+.cal-event-row,
+.status-chip,
+.cal-day {
+  background-color: transparent !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+.data-table tbody tr:hover,
+.dropdown-link:hover,
+.notif-item:hover,
+.cal-day:hover {
+  background-color: var(--glass-bg-hover) !important;
+}
+
+.dropdown-link {
+  color: #e2e8f0 !important;
+}
+
+.dropdown-divider,
+.panel-header,
+.modal-header,
+.modal-footer,
+.dashboard-footer {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+.empty-state,
+.chart-empty-note,
+.dashboard-footer {
+  color: #94a3b8 !important;
+}
+
+.alert-info {
+  background-color: rgba(59, 130, 246, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #dbeafe !important;
+}
+.alert-success {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #d1fae5 !important;
+}
+.alert-warning {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+  color: #fef3c7 !important;
+}
+.alert-danger,
+.error-state-box {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  color: #fee2e2 !important;
+}
+
+@media print {
+  html,
+  body,
+  body.dashboard-page {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .panel-card,
+  .stat-card,
+  .greeting-banner,
+  .receipt-sheet,
+  .modal-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+}
+
+/* Global auto slide-open sidebar & hover dropdown submenus across all pages */
+.sidebar {
+  transition: width 0.22s ease, transform 0.24s ease;
+}
+
+.sidebar-menu > li.has-submenu {
+  position: relative;
+}
+
+.sidebar-submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2.15rem;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.24s ease, opacity 0.2s ease, margin-top 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-menu > li.has-submenu:hover > .sidebar-submenu,
+.sidebar-menu > li.has-submenu:focus-within > .sidebar-submenu {
+  max-height: 320px;
+  opacity: 1;
+  margin-top: 3px;
+  margin-bottom: 4px;
+}
+
+.app-shell.is-sidebar-collapsed .sidebar:not(:hover):not(:focus-within) .sidebar-submenu {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  margin: 0 !important;
+}
+
+.sidebar-sublink {
+  display: block;
+  padding: 0.42rem 0.7rem;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-sublink:hover,
+.sidebar-sublink.is-active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+}
+
+@media (min-width: 993px) {
+  .app-shell.is-sidebar-collapsed .sidebar:hover,
+  .app-shell.is-sidebar-collapsed .sidebar:focus-within {
+    width: 256px !important;
+    z-index: 245;
+    box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.55);
+  }
+
+  .app-shell.is-sidebar-collapsed .sidebar:hover .sidebar-header,
+  .app-shell.is-sidebar-collapsed .sidebar:focus-within .sidebar-header {
+    justify-content: space-between;
+    padding: 0 1.05rem;
+  }
+
+  .app-shell.is-sidebar-collapsed .sidebar:hover .sidebar-link,
+  .app-shell.is-sidebar-collapsed .sidebar:focus-within .sidebar-link {
+    justify-content: flex-start;
+    padding: 0.62rem 0.8rem;
+  }
+
+  .app-shell.is-sidebar-collapsed .sidebar:hover .brand-text,
+  .app-shell.is-sidebar-collapsed .sidebar:focus-within .brand-text,
+  .app-shell.is-sidebar-collapsed .sidebar:hover .sidebar-link-text,
+  .app-shell.is-sidebar-collapsed .sidebar:focus-within .sidebar-link-text,
+  .app-shell.is-sidebar-collapsed .sidebar:hover .nav-section-label,
+  .app-shell.is-sidebar-collapsed .sidebar:focus-within .nav-section-label {
+    display: block !important;
+  }
+
+  .app-shell.is-sidebar-collapsed .sidebar:hover .sidebar-badge-count:not(.hidden),
+  .app-shell.is-sidebar-collapsed .sidebar:focus-within .sidebar-badge-count:not(.hidden) {
+    display: inline-flex !important;
+  }
+}

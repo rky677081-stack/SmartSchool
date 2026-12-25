@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marks Entry — SmartSchool</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+  <link rel="stylesheet" href="assets/css/students.css" />
+  <link rel="stylesheet" href="assets/css/academic.css" />
+  <link rel="stylesheet" href="assets/css/exams.css" />
+  <link rel="stylesheet" href="assets/css/glass-theme.css" />
+  <link rel="stylesheet" href="assets/css/module-tour.css" />
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header"><a href="dashboard.html" class="brand"><img src="assets/images/logo.svg" alt="" class="brand-logo" width="36" height="36" /><span class="brand-text"><span class="brand-name">SmartSchool</span><span class="brand-sub">Exams</span></span></a><button type="button" class="sidebar-close-btn" id="sidebarCloseBtn">&times;</button></div>
+      <nav class="sidebar-nav" id="examsSidebarNav"></nav>
+      <div class="sidebar-footer"><button type="button" class="sidebar-link is-logout" id="sidebarLogoutBtn"><span class="sidebar-link-text">Logout</span></button></div>
+    </aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left"><button type="button" class="icon-btn" id="sidebarToggleBtn" aria-label="Toggle sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="date-chip"><span data-current-date></span></div></div>
+        <div class="topbar-right"><div class="profile-btn" style="cursor:default;"><span class="avatar" id="userAvatar">--</span><span class="profile-meta"><span class="profile-name" id="userDisplayName"></span><span class="profile-role" id="userRoleLabel"></span></span></div></div>
+      </header>
+      <main class="content">
+        <div class="page-header">
+          <div><h1>Bulk Marks Entry</h1><p class="page-subtitle">Enter theory, practical, and internal marks. Final totals, percentages, grades, and pass/fail are calculated securely on the backend.</p></div>
+        </div>
+        <nav class="academic-subnav" id="examsSubnav"></nav>
+        <div id="pageAlert"></div>
+
+        <section class="panel-card">
+          <div class="filters-bar" style="grid-template-columns: 1fr 2fr auto;">
+            <div class="filter-field"><label for="meExam">Examination</label><select id="meExam" class="filter-select"><option value="">Select examination</option></select></div>
+            <div class="filter-field"><label for="meSchedule">Scheduled Paper (Class / Subject)</label><select id="meSchedule" class="filter-select"><option value="">Select exam schedule</option></select></div>
+            <button type="button" class="btn btn-primary btn-sm" id="loadMarksRosterBtn" style="height:38px;">Load Students</button>
+          </div>
+
+          <div class="marking-toolbar hidden" id="marksToolbar">
+            <span id="marksMetaInfo" style="font-size:0.86rem;font-weight:600;color:var(--color-navy-900);"></span>
+            <button type="button" class="btn btn-primary btn-sm" id="submitMarksBtn">Submit Bulk Marks</button>
+          </div>
+
+          <div id="marksStatePanel" class="state-panel">
+            <h3>Select an examination and scheduled paper</h3>
+            <p>Enrolled students from MongoDB will load for bulk marks entry.</p>
+          </div>
+
+          <div class="table-scroll hidden" id="marksTableWrap">
+            <table class="data-table">
+              <thead><tr><th>Student</th><th>Admission #</th><th>Theory</th><th>Practical</th><th>Internal</th><th>Absent</th><th>Preview Total</th><th>Preview %</th><th>Remarks</th></tr></thead>
+              <tbody id="marksTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/exams-common.js"></script>
+  <script src="assets/js/marks-entry.js"></script>
+  <script src="assets/js/module-tour.js"></script>
+</body>
+</html>
