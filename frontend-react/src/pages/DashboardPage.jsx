@@ -189,16 +189,24 @@ export function DashboardPage() {
 
   const themeColors = useMemo(() => getThemeColors(), [colorTick]);
 
-  const feesChartData = useMemo(() => ({
-    labels: feesByMonth.length ? feesByMonth.map((r) => fmtMonthLabel(r.month)) : ['No payments'],
-    datasets: [{
-      label: 'Fees Collected (₹)',
-      data: feesByMonth.length ? feesByMonth.map((r) => Number(r.amount) || 0) : [0],
-      backgroundColor: themeColors.primary,
-      borderRadius: 8,
-      maxBarThickness: 44,
-    }],
-  }), [feesByMonth, themeColors.primary]);
+  const feesChartData = useMemo(() => {
+    const palette = [
+      '#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa',
+      '#fb7185', '#2dd4bf', '#60a5fa', '#f97316', '#4ade80', '#c084fc',
+    ];
+    return {
+      labels: feesByMonth.length ? feesByMonth.map((r) => fmtMonthLabel(r.month)) : ['No payments'],
+      datasets: [{
+        label: 'Fees Collected (₹)',
+        data: feesByMonth.length ? feesByMonth.map((r) => Number(r.amount) || 0) : [0],
+        backgroundColor: feesByMonth.length
+          ? feesByMonth.map((_, idx) => palette[idx % palette.length])
+          : [themeColors.primary],
+        borderRadius: 8,
+        maxBarThickness: 44,
+      }],
+    };
+  }, [feesByMonth, themeColors.primary]);
 
   const feesChartOptions = useMemo(() => ({
     plugins: {
@@ -246,16 +254,24 @@ export function DashboardPage() {
     },
   }), [themeColors]);
 
-  const classChartData = useMemo(() => ({
-    labels: studentsByClass.length ? studentsByClass.map((c) => c.className || 'Unassigned') : ['No students'],
-    datasets: [{
-      label: 'Students',
-      data: studentsByClass.length ? studentsByClass.map((c) => Number(c.count) || 0) : [0],
-      backgroundColor: themeColors.primary,
-      borderRadius: 8,
-      maxBarThickness: 42,
-    }],
-  }), [studentsByClass, themeColors.primary]);
+  const classChartData = useMemo(() => {
+    const palette = [
+      '#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa',
+      '#fb7185', '#2dd4bf', '#60a5fa', '#f97316', '#4ade80', '#c084fc',
+    ];
+    return {
+      labels: studentsByClass.length ? studentsByClass.map((c) => c.className || 'Unassigned') : ['No students'],
+      datasets: [{
+        label: 'Students',
+        data: studentsByClass.length ? studentsByClass.map((c) => Number(c.count) || 0) : [0],
+        backgroundColor: studentsByClass.length
+          ? studentsByClass.map((_, idx) => palette[idx % palette.length])
+          : [themeColors.primary],
+        borderRadius: 8,
+        maxBarThickness: 42,
+      }],
+    };
+  }, [studentsByClass, themeColors.primary]);
 
   const classChartOptions = useMemo(() => ({
     plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0f172a', padding: 10, cornerRadius: 8 } },

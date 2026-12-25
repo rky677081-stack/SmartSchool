@@ -7,6 +7,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "setup:super-admin": "node scripts/createSuperAdmin.js",
+    "seed:demo-students": "node scripts/seedDemoStudents.js",
+    "seed:demo-all": "node scripts/seedDemoData.js",
     "lint": "node -e \"const {spawnSync}=require('child_process');const p=require('path');process.exit(spawnSync(process.execPath,[p.resolve('node_modules/eslint/bin/eslint.js'),'backend/src','backend/scripts','backend/tests','frontend/assets/js'],{cwd:p.resolve('..'),stdio:'inherit'}).status??1);\"",
     "test": "node --test tests/*.test.js"
   },

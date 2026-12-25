@@ -190,7 +190,22 @@ export function AddStudentPage() {
             <div className="col-span-4"><FormField id="admissionNumber" label="Admission Number" value={form.admissionNumber} onChange={set('admissionNumber')} required disabled={isEditing} /></div>
             <div className="col-span-4"><FormField id="admissionDate" label="Admission Date" type="date" value={form.admissionDate} onChange={set('admissionDate')} required /></div>
             <div className="col-span-4"><FormField id="academicSession" label="Academic Session" value={form.academicSession} onChange={set('academicSession')} placeholder="2026-2027" required /></div>
-            <div className="col-span-4"><FormField id="classId" label="Class" value={form.classId} onChange={set('classId')} placeholder="e.g. Grade 5" required /></div>
+            <div className="col-span-4">
+              <FormField
+                id="classId"
+                label="Class"
+                value={form.classId}
+                onChange={set('classId')}
+                required
+                options={[
+                  { value: '', label: 'Select class' },
+                  ...Array.from({ length: 12 }, (_, idx) => ({
+                    value: `Class ${idx + 1}`,
+                    label: `Class ${idx + 1}`,
+                  })),
+                ]}
+              />
+            </div>
             <div className="col-span-4"><FormField id="sectionId" label="Section" value={form.sectionId} onChange={set('sectionId')} placeholder="e.g. A" required /></div>
             <div className="col-span-4"><FormField id="rollNumber" label="Roll Number" value={form.rollNumber} onChange={set('rollNumber')} /></div>
             <div className="col-span-4">

@@ -467,7 +467,13 @@
 
     const labels = hasData ? lastFeesByMonth.map((row) => fmtMonthLabel(row.month)) : ['No payments'];
     const values = hasData ? lastFeesByMonth.map((row) => Number(row.amount) || 0) : [0];
-    const primary = getThemeVar('--t-chart-primary', '#2563eb');
+    const palette = [
+      '#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa',
+      '#fb7185', '#2dd4bf', '#60a5fa', '#f97316', '#4ade80', '#c084fc',
+    ];
+    const barColors = hasData
+      ? values.map((_, idx) => palette[idx % palette.length])
+      : [getThemeVar('--t-chart-primary', '#2563eb')];
     const grid = getThemeVar('--t-chart-grid', '#e2e8f0');
     const tick = getThemeVar('--t-chart-tick', '#475569');
 
@@ -479,7 +485,7 @@
           {
             label: 'Fees Collected (₹)',
             data: values,
-            backgroundColor: primary,
+            backgroundColor: barColors,
             borderRadius: 8,
             maxBarThickness: 44,
           },
@@ -581,7 +587,13 @@
 
     const labels = hasData ? lastEnrollmentByClass.map((c) => c.className || 'Unassigned') : ['No students'];
     const values = hasData ? lastEnrollmentByClass.map((c) => Number(c.count) || 0) : [0];
-    const primary = getThemeVar('--t-chart-primary', '#2563eb');
+    const palette = [
+      '#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa',
+      '#fb7185', '#2dd4bf', '#60a5fa', '#f97316', '#4ade80', '#c084fc',
+    ];
+    const barColors = hasData
+      ? values.map((_, idx) => palette[idx % palette.length])
+      : [getThemeVar('--t-chart-primary', '#2563eb')];
     const grid = getThemeVar('--t-chart-grid', '#e2e8f0');
     const tick = getThemeVar('--t-chart-tick', '#475569');
 
@@ -593,7 +605,7 @@
           {
             label: 'Students',
             data: values,
-            backgroundColor: primary,
+            backgroundColor: barColors,
             borderRadius: 8,
             maxBarThickness: 42,
           },
